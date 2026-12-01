@@ -4,9 +4,9 @@ import { PressReferences } from "@embuild/shared/components/shared/PressReferenc
 
 const metadata = {
   title: "Faillissementen in de bouwsector",
-  date: "2026-11-01",
+  date: "2026-12-01",
   summary: "Maandelijkse evolutie van faillissementen in de Belgische bouwsector, met vergelijking met andere sectoren en regionale spreiding.",
-  dataAvailabilityLabel: "september 2026",
+  dataAvailabilityLabel: "oktober 2026",
   tags: ["economie","bedrijven","bouw","faillissementen"],
   source: {
     provider: "Statbel",
