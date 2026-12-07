@@ -17,8 +17,9 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "@embuild/shared/components/ui/popover"
 import { cn } from "@embuild/shared/lib/utils"
 import { Check, ChevronsUpDown } from "lucide-react"
-import { PriceRevisionCalculator, CustomPriceRevisionCalculator } from "./PriceRevisionCalculator"
-import { LaborIndexChart } from "./LaborIndexChart"
+import { PriceRevisionCalculator } from "./PriceRevisionCalculator"
+import { LaborIndexChart, type LaborChartParams } from "./LaborIndexChart"
+import { InflationComparisonSection, type InflationComparisonParams } from "./InflationComparisonSection"
 import { ExportButtons } from "@embuild/shared/components/shared/ExportButtons"
 import { CHART_SERIES_COLORS, CHART_THEME } from "@embuild/shared/lib/chart-theme"
 import { createYAxisLabelConfig } from "@embuild/shared/lib/number-formatters"
@@ -71,7 +72,18 @@ function formatPct(n: number): string {
   return `${sign}${n.toFixed(1)}%`
 }
 
-export function PrijsherzieningDashboard() {
+export type DashboardSection = "evolutie" | "s-waarden" | "inflatie-vergelijking"
+
+export type DashboardInitialState = {
+  view?: "chart" | "table"
+  components?: string[]
+  labor?: LaborChartParams
+  comparison?: InflationComparisonParams
+}
+
+/** Without `section` the full analysis is shown; with it only that visualisation (used by the embed routes). */
+export function PrijsherzieningDashboard({ section, initial = {} }: { section?: DashboardSection; initial?: DashboardInitialState }) {
+  const show = (name: DashboardSection) => !section || section === name
   const { data: bundle, loading, error } = useJsonBundle<{
     monthly: MonthlyIndex[]
     components: Component[]
@@ -88,16 +100,20 @@ export function PrijsherzieningDashboard() {
   const defaultSelected = React.useMemo(() => {
     return new Set(componentsData.filter(c => c.code === "Index I-2021").map(c => c.code))
   }, [componentsData])
+  const initialSelection = React.useMemo(() => {
+    const requested = (initial.components ?? []).filter(code => componentsData.some(c => c.code === code))
+    return new Set(requested.length > 0 ? requested : defaultSelected)
+  }, [initial.components, componentsData, defaultSelected])
 
   // Component selection
   const [selectedComponents, setSelectedComponents] = React.useState<Set<string>>(new Set())
   const hasInitializedSelection = React.useRef(false)
   React.useEffect(() => {
     if (hasInitializedSelection.current) return
-    if (defaultSelected.size === 0) return
-    setSelectedComponents(new Set(defaultSelected))
+    if (initialSelection.size === 0) return
+    setSelectedComponents(new Set(initialSelection))
     hasInitializedSelection.current = true
-  }, [defaultSelected])
+  }, [initialSelection])
   const [componentsOpen, setComponentsOpen] = React.useState(false)
   const allComponentCodes = React.useMemo(() => componentsData.map((c) => c.code), [componentsData])
   const selectedComponentList = React.useMemo(
@@ -124,7 +140,7 @@ export function PrijsherzieningDashboard() {
     return `${selectedComponents.size} geselecteerd`
   }, [allComponentCodes.length, selectedComponents, componentsData])
 
-  const [currentView, setCurrentView] = React.useState<"chart" | "table">("chart")
+  const [currentView, setCurrentView] = React.useState<"chart" | "table">(initial.view ?? "chart")
 
   const toggleComponent = (component: string) => {
     setSelectedComponents((prev) => {
@@ -299,6 +315,7 @@ export function PrijsherzieningDashboard() {
 
   return (
     <div className="space-y-6">
+      {!section && <>
       {/* Date info under title (no card) */}
       <div className="text-sm text-muted-foreground space-y-1">
         {metadataData.latest_data_date && (
@@ -339,9 +356,10 @@ export function PrijsherzieningDashboard() {
           </CardContent>
         </Card>
       </div>
+      </>}
 
       {/* Chart + table (same element) */}
-      <div className="space-y-4">
+      {show("evolutie") && <div className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-2xl font-bold">Evolutie prijsherzieningsindex</h2>
           <ExportButtons
@@ -351,13 +369,14 @@ export function PrijsherzieningDashboard() {
             slug="prijsherziening-index-i-2021"
             sectionId="evolutie"
             viewType={currentView}
+            embedParams={{ view: currentView, componenten: selectedComponentList.join(",") }}
             valueLabel={selectedComponentList.length === 1 ? selectedComponentList[0] : "Index"}
             dataSource="FOD Economie - Prijsherzieningsindexen"
             dataSourceUrl="https://economie.fgov.be/nl/themas/ondernemingen/specifieke-sectoren/bouw/prijsherzieningsindexen/mercuriale-index-i-2021"
           />
         </div>
 
-        <Tabs defaultValue="chart" onValueChange={(v) => setCurrentView(v as "chart" | "table")}>
+        <Tabs defaultValue={initial.view ?? "chart"} onValueChange={(v) => setCurrentView(v as "chart" | "table")}>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <TabsList>
               <TabsTrigger value="chart">Grafiek</TabsTrigger>
@@ -544,11 +563,11 @@ export function PrijsherzieningDashboard() {
             </Card>
           </TabsContent>
         </Tabs>
-      </div>
+      </div>}
 
-      <LaborIndexChart />
-      <PriceRevisionCalculator monthlyData={monthlyData} />
-      <CustomPriceRevisionCalculator monthlyData={monthlyData} />
+      {show("s-waarden") && <LaborIndexChart initial={initial.labor} />}
+      {!section && <PriceRevisionCalculator monthlyData={monthlyData} />}
+      {show("inflatie-vergelijking") && <InflationComparisonSection monthlyData={monthlyData} initial={initial.comparison} />}
     </div>
   )
 }

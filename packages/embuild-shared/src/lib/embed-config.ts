@@ -379,6 +379,29 @@ export const EMBED_CONFIGS: AnalysisEmbedConfig[] = [
     },
   },
   {
+    slug: "prijsherziening-index-i-2021",
+    sections: {
+      evolutie: {
+        type: "custom",
+        title: "Evolutie prijsherzieningsindex",
+        component: "PrijsherzieningDashboard",
+        height: 720,
+      },
+      "s-waarden": {
+        type: "custom",
+        title: "Evolutie S-waarden",
+        component: "PrijsherzieningDashboard",
+        height: 900,
+      },
+      "inflatie-vergelijking": {
+        type: "custom",
+        title: "Prijsherziening versus inflatie",
+        component: "PrijsherzieningDashboard",
+        height: 900,
+      },
+    },
+  },
+  {
     slug: "nbb-rente",
     sections: {
       "hypothecaire-rente": {

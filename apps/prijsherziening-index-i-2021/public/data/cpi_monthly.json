@@ -1,0 +1,489 @@
+{
+ "source": "Statbel - consumptieprijsindex",
+ "sourceUrl": "https://statbel.fgov.be/nl/themas/consumptieprijzen/consumptieprijsindex",
+ "baseYear": 2025,
+ "lastActualMonth": "2026-09",
+ "forecastLabel": "november 2026",
+ "points": [
+  {
+   "period": "2020-01",
+   "value": 81.07,
+   "forecast": false
+  },
+  {
+   "period": "2020-02",
+   "value": 81.09,
+   "forecast": false
+  },
+  {
+   "period": "2020-03",
+   "value": 80.95,
+   "forecast": false
+  },
+  {
+   "period": "2020-04",
+   "value": 80.95,
+   "forecast": false
+  },
+  {
+   "period": "2020-05",
+   "value": 80.89,
+   "forecast": false
+  },
+  {
+   "period": "2020-06",
+   "value": 80.95,
+   "forecast": false
+  },
+  {
+   "period": "2020-07",
+   "value": 81.12,
+   "forecast": false
+  },
+  {
+   "period": "2020-08",
+   "value": 81.18,
+   "forecast": false
+  },
+  {
+   "period": "2020-09",
+   "value": 80.87,
+   "forecast": false
+  },
+  {
+   "period": "2020-10",
+   "value": 81.03,
+   "forecast": false
+  },
+  {
+   "period": "2020-11",
+   "value": 80.9,
+   "forecast": false
+  },
+  {
+   "period": "2020-12",
+   "value": 80.92,
+   "forecast": false
+  },
+  {
+   "period": "2021-01",
+   "value": 81.28,
+   "forecast": false
+  },
+  {
+   "period": "2021-02",
+   "value": 81.46,
+   "forecast": false
+  },
+  {
+   "period": "2021-03",
+   "value": 81.68,
+   "forecast": false
+  },
+  {
+   "period": "2021-04",
+   "value": 81.95,
+   "forecast": false
+  },
+  {
+   "period": "2021-05",
+   "value": 82.08,
+   "forecast": false
+  },
+  {
+   "period": "2021-06",
+   "value": 82.26,
+   "forecast": false
+  },
+  {
+   "period": "2021-07",
+   "value": 82.96,
+   "forecast": false
+  },
+  {
+   "period": "2021-08",
+   "value": 83.39,
+   "forecast": false
+  },
+  {
+   "period": "2021-09",
+   "value": 83.19,
+   "forecast": false
+  },
+  {
+   "period": "2021-10",
+   "value": 84.41,
+   "forecast": false
+  },
+  {
+   "period": "2021-11",
+   "value": 85.46,
+   "forecast": false
+  },
+  {
+   "period": "2021-12",
+   "value": 85.54,
+   "forecast": false
+  },
+  {
+   "period": "2022-01",
+   "value": 87.45,
+   "forecast": false
+  },
+  {
+   "period": "2022-02",
+   "value": 88.0,
+   "forecast": false
+  },
+  {
+   "period": "2022-03",
+   "value": 88.46,
+   "forecast": false
+  },
+  {
+   "period": "2022-04",
+   "value": 88.76,
+   "forecast": false
+  },
+  {
+   "period": "2022-05",
+   "value": 89.44,
+   "forecast": false
+  },
+  {
+   "period": "2022-06",
+   "value": 90.2,
+   "forecast": false
+  },
+  {
+   "period": "2022-07",
+   "value": 90.95,
+   "forecast": false
+  },
+  {
+   "period": "2022-08",
+   "value": 91.69,
+   "forecast": false
+  },
+  {
+   "period": "2022-09",
+   "value": 92.56,
+   "forecast": false
+  },
+  {
+   "period": "2022-10",
+   "value": 94.76,
+   "forecast": false
+  },
+  {
+   "period": "2022-11",
+   "value": 94.55,
+   "forecast": false
+  },
+  {
+   "period": "2022-12",
+   "value": 94.4,
+   "forecast": false
+  },
+  {
+   "period": "2023-01",
+   "value": 94.49,
+   "forecast": false
+  },
+  {
+   "period": "2023-02",
+   "value": 93.83,
+   "forecast": false
+  },
+  {
+   "period": "2023-03",
+   "value": 94.36,
+   "forecast": false
+  },
+  {
+   "period": "2023-04",
+   "value": 93.73,
+   "forecast": false
+  },
+  {
+   "period": "2023-05",
+   "value": 94.09,
+   "forecast": false
+  },
+  {
+   "period": "2023-06",
+   "value": 93.95,
+   "forecast": false
+  },
+  {
+   "period": "2023-07",
+   "value": 94.71,
+   "forecast": false
+  },
+  {
+   "period": "2023-08",
+   "value": 95.43,
+   "forecast": false
+  },
+  {
+   "period": "2023-09",
+   "value": 94.77,
+   "forecast": false
+  },
+  {
+   "period": "2023-10",
+   "value": 95.1,
+   "forecast": false
+  },
+  {
+   "period": "2023-11",
+   "value": 95.26,
+   "forecast": false
+  },
+  {
+   "period": "2023-12",
+   "value": 95.68,
+   "forecast": false
+  },
+  {
+   "period": "2024-01",
+   "value": 96.14,
+   "forecast": false
+  },
+  {
+   "period": "2024-02",
+   "value": 96.83,
+   "forecast": false
+  },
+  {
+   "period": "2024-03",
+   "value": 97.36,
+   "forecast": false
+  },
+  {
+   "period": "2024-04",
+   "value": 96.9,
+   "forecast": false
+  },
+  {
+   "period": "2024-05",
+   "value": 97.25,
+   "forecast": false
+  },
+  {
+   "period": "2024-06",
+   "value": 97.47,
+   "forecast": false
+  },
+  {
+   "period": "2024-07",
+   "value": 98.16,
+   "forecast": false
+  },
+  {
+   "period": "2024-08",
+   "value": 98.16,
+   "forecast": false
+  },
+  {
+   "period": "2024-09",
+   "value": 97.67,
+   "forecast": false
+  },
+  {
+   "period": "2024-10",
+   "value": 98.15,
+   "forecast": false
+  },
+  {
+   "period": "2024-11",
+   "value": 98.31,
+   "forecast": false
+  },
+  {
+   "period": "2024-12",
+   "value": 98.7,
+   "forecast": false
+  },
+  {
+   "period": "2025-01",
+   "value": 100.07,
+   "forecast": false
+  },
+  {
+   "period": "2025-02",
+   "value": 100.27,
+   "forecast": false
+  },
+  {
+   "period": "2025-03",
+   "value": 100.19,
+   "forecast": false
+  },
+  {
+   "period": "2025-04",
+   "value": 99.36,
+   "forecast": false
+  },
+  {
+   "period": "2025-05",
+   "value": 99.21,
+   "forecast": false
+  },
+  {
+   "period": "2025-06",
+   "value": 99.56,
+   "forecast": false
+  },
+  {
+   "period": "2025-07",
+   "value": 100.04,
+   "forecast": false
+  },
+  {
+   "period": "2025-08",
+   "value": 100.04,
+   "forecast": false
+  },
+  {
+   "period": "2025-09",
+   "value": 99.74,
+   "forecast": false
+  },
+  {
+   "period": "2025-10",
+   "value": 100.1,
+   "forecast": false
+  },
+  {
+   "period": "2025-11",
+   "value": 100.67,
+   "forecast": false
+  },
+  {
+   "period": "2025-12",
+   "value": 100.73,
+   "forecast": false
+  },
+  {
+   "period": "2026-01",
+   "value": 101.17,
+   "forecast": false
+  },
+  {
+   "period": "2026-02",
+   "value": 101.72,
+   "forecast": false
+  },
+  {
+   "period": "2026-03",
+   "value": 101.84,
+   "forecast": false
+  },
+  {
+   "period": "2026-04",
+   "value": 103.34,
+   "forecast": false
+  },
+  {
+   "period": "2026-05",
+   "value": 103.26,
+   "forecast": false
+  },
+  {
+   "period": "2026-06",
+   "value": 102.95,
+   "forecast": false
+  },
+  {
+   "period": "2026-07",
+   "value": 103.6,
+   "forecast": false
+  },
+  {
+   "period": "2026-08",
+   "value": 104.01,
+   "forecast": false
+  },
+  {
+   "period": "2026-09",
+   "value": 104.42,
+   "forecast": false
+  },
+  {
+   "period": "2026-10",
+   "value": 105.37,
+   "forecast": true
+  },
+  {
+   "period": "2026-11",
+   "value": 106.28,
+   "forecast": true
+  },
+  {
+   "period": "2026-12",
+   "value": 106.76,
+   "forecast": true
+  },
+  {
+   "period": "2027-01",
+   "value": 107.43,
+   "forecast": true
+  },
+  {
+   "period": "2027-02",
+   "value": 107.71,
+   "forecast": true
+  },
+  {
+   "period": "2027-03",
+   "value": 107.64,
+   "forecast": true
+  },
+  {
+   "period": "2027-04",
+   "value": 107.88,
+   "forecast": true
+  },
+  {
+   "period": "2027-05",
+   "value": 108.08,
+   "forecast": true
+  },
+  {
+   "period": "2027-06",
+   "value": 108.05,
+   "forecast": true
+  },
+  {
+   "period": "2027-07",
+   "value": 108.48,
+   "forecast": true
+  },
+  {
+   "period": "2027-08",
+   "value": 108.46,
+   "forecast": true
+  },
+  {
+   "period": "2027-09",
+   "value": 108.34,
+   "forecast": true
+  },
+  {
+   "period": "2027-10",
+   "value": 108.65,
+   "forecast": true
+  },
+  {
+   "period": "2027-11",
+   "value": 109.1,
+   "forecast": true
+  },
+  {
+   "period": "2027-12",
+   "value": 109.22,
+   "forecast": true
+  }
+ ]
+}

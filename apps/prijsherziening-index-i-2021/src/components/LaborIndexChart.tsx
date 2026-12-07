@@ -3,6 +3,7 @@
 import * as React from "react"
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts"
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@embuild/shared/components/ui/card"
+import { ExportButtons } from "@embuild/shared/components/shared/ExportButtons"
 import { useJsonBundle } from "@embuild/shared/lib/use-json-bundle"
 import { getLocalPublicPath } from "@embuild/shared/lib/path-utils"
 import { CHART_SERIES_COLORS, CHART_THEME } from "@embuild/shared/lib/chart-theme"
@@ -12,20 +13,43 @@ function dateLabel(value: string | number): string {
   return new Date(typeof value === "number" ? value : `${value}T12:00:00`).toLocaleDateString("nl-BE")
 }
 
-export function LaborIndexChart() {
+export type LaborChartParams = { sizes?: string[]; categories?: string[] }
+
+export function LaborIndexChart({ initial }: { initial?: LaborChartParams }) {
   const { data, loading, error } = useJsonBundle<{ labor: LaborIndex[] }>({ labor: "/data/labor_indices.json" })
-  const [sizes, setSizes] = React.useState(["<10 werklieden"])
-  const [categories, setCategories] = React.useState(["A"])
+  const [sizes, setSizes] = React.useState(initial?.sizes?.length ? initial.sizes : ["<10 werklieden"])
+  const [categories, setCategories] = React.useState(initial?.categories?.length ? initial.categories : ["A"])
   const { series, points } = React.useMemo(
     () => buildLaborChart(data?.labor ?? [], sizes, categories), [data, sizes, categories]
   )
   const toggle = (values: string[], value: string) => values.includes(value)
     ? values.filter(item => item !== value) : [...values, value]
 
+  const exportData = React.useMemo(() => points.map(point => {
+    const row: { label: string; value: number; periodCells: string[]; [key: string]: string | number | string[] } = {
+      label: dateLabel(point.timestamp), value: 0, periodCells: [dateLabel(point.timestamp)],
+    }
+    series.forEach(item => { const value = (point as Record<string, string | number | null>)[item.id]; if (typeof value === "number") row[item.label] = value })
+    return row
+  }), [points, series])
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle><h2 className="text-2xl font-bold">Evolutie S-waarden</h2></CardTitle>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <CardTitle><h2 className="text-2xl font-bold">Evolutie S-waarden</h2></CardTitle>
+          <ExportButtons
+            data={exportData}
+            periodHeaders={["Datum"]}
+            title="Evolutie S-waarden"
+            slug="prijsherziening-index-i-2021"
+            sectionId="s-waarden"
+            viewType="chart"
+            embedParams={{ view: "chart", groottes: sizes.join("|"), categorieen: categories.join(",") }}
+            dataSource="FOD Economie - S-waarden (lonen, sociale lasten en verzekeringen)"
+            dataSourceUrl="https://economie.fgov.be/nl/themas/ondernemingen/specifieke-sectoren/bouw/prijsherzieningsindexen"
+          />
+        </div>
         <CardDescription>Lonen, sociale lasten en verzekeringen volgens FOD Economie. Selecteer meerdere werkgeversgroottes en categorieën om reeksen te vergelijken.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
