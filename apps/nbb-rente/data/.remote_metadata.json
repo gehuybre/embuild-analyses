@@ -1,26 +1,26 @@
 {
   "nbb": {
     "url": "https://nsidisseminate-stat.nbb.be/rest/data/BE2,DF_MIR,1.0/M.R_N.2250.A2C.A_P.Z.Z?startPeriod=2015-01&dimensionAtObservation=AllDimensions",
-    "latest_period": "2026-09",
-    "source_publication_date": "2026-09-30",
-    "latest_rate": 3.59,
-    "response_sha256": "03af57fb09fdd29db4e19c8de355656d1d0e8630c1f70c138eb6017c560264cc",
-    "data_sha256": "48484e5bf6898e33014cf242cbc25eea6756daa9bbae71bf2c69588955539683",
-    "fetched_at": "2026-11-11T04:20:57Z",
-    "observation_count": 141
+    "latest_period": "2026-10",
+    "source_publication_date": "2026-10-31",
+    "latest_rate": 3.67,
+    "response_sha256": "b511e8d5d4a5bbe3381d68d40afe88bdd458302098b3d876147b05c780d51e80",
+    "data_sha256": "3b1f0387c998f52c6894b2b096fc69f177f392dae6b26200d14e1f7f8a45b319",
+    "fetched_at": "2026-12-08T07:57:14Z",
+    "observation_count": 142
   },
   "inflation_forecasts": {
     "landing_url": "https://www.plan.be/nl/data/indexcijfer-der-consumptieprijzen",
     "download_url": "https://www.plan.be/sites/default/files/documents/DATA_FOR_InflationHistory.xlsx",
-    "landing_last_modified": "Mon, 30 Nov 2026 02:40:53 GMT",
-    "landing_response_sha256": "484826e598da51cf4096f12a954ef5a266df1e3c104aa9e3f53887a0a289e172",
-    "workbook_last_modified": "Tue, 03 Nov 2026 12:39:55 GMT",
-    "latest_forecast_month": "2026-11",
-    "latest_source_publication_date": "2026-11-03",
-    "response_sha256": "9748b422443211389aa4683785d4341d5ca75167353309e68afbf490eabde008",
-    "data_sha256": "bdbe0926ea375a363841042c043e6ac7587ca73bcfd6c23e87fbd62c6bf1eebe",
-    "source_page_data_sha256": "3414fd250b36bb28f196aadbb704baa5fdfb50fba4dd64548a48aa3a8310499a",
-    "fetched_at": "2026-11-11T04:20:57Z",
+    "landing_last_modified": "Mon, 07 Dec 2026 14:38:40 GMT",
+    "landing_response_sha256": "2cd265bd5fefe822af0cb02a7902cc160dbacbb3a990cb751b4f6c454f1ed7fd",
+    "workbook_last_modified": "Tue, 01 Dec 2026 15:44:57 GMT",
+    "latest_forecast_month": "2026-12",
+    "latest_source_publication_date": "2026-12-01",
+    "response_sha256": "23ef551d3b36e9cb6bb14ab517ca0818debcc9ada8d0b5588ff794768539b2de",
+    "data_sha256": "7750c64097768f8dc94a2817e5c6a47cdfdee96b4739cfd20025eec402801128",
+    "source_page_data_sha256": "ce04295f18df49d6ad60c76281071a15a202bde412f9a93e5807de4f2825264d",
+    "fetched_at": "2026-12-08T07:57:14Z",
     "forecast_count": 12
   }
 }

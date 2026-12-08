@@ -3,10 +3,10 @@
   "sourceTitle": "Consumptieprijsindex - inflatievooruitzichten",
   "sourceUrl": "https://www.plan.be/nl/data/indexcijfer-der-consumptieprijzen",
   "sourceDownloadUrl": "https://www.plan.be/sites/default/files/documents/DATA_FOR_InflationHistory.xlsx",
-  "workbookLastModified": "Tue, 03 Nov 2026 12:39:55 GMT",
-  "latestForecastMonth": "2026-11",
-  "latestForecastLabel": "november 2026",
-  "latestSourcePublicationDate": "2026-11-03",
+  "workbookLastModified": "Tue, 01 Dec 2026 15:44:57 GMT",
+  "latestForecastMonth": "2026-12",
+  "latestForecastLabel": "december 2026",
+  "latestSourcePublicationDate": "2026-12-01",
   "forecastCount": 12,
   "comparableBaseIndexLabel": "Index (2025=100)",
   "comparableForecastMonths": [
@@ -18,7 +18,8 @@
     "2026-07",
     "2026-09",
     "2026-10",
-    "2026-11"
+    "2026-11",
+    "2026-12"
   ],
   "comparableForecastLabels": [
     "februari 2026",
@@ -29,31 +30,32 @@
     "juli 2026",
     "september 2026",
     "oktober 2026",
-    "november 2026"
+    "november 2026",
+    "december 2026"
   ],
-  "comparableForecastCount": 9,
+  "comparableForecastCount": 10,
   "excludedForecastLabels": [
     "januari 2026"
   ],
   "comparisonPeriodStart": "2026-01",
   "comparisonPeriodEnd": "2027-12",
-  "description": "Het Federaal Planbureau publiceert elke maand een nieuwe inflatieprognose. Deze vergelijking toont februari 2026, maart 2026, april 2026, mei 2026, juni 2026, juli 2026, september 2026, oktober 2026 en november 2026 op basis van index (2025=100). Laatste update: 3 november 2026. Prognoses met een andere indexbasis, zoals januari 2026, worden niet meegetoond.",
+  "description": "Het Federaal Planbureau publiceert elke maand een nieuwe inflatieprognose. Deze vergelijking toont februari 2026, maart 2026, april 2026, mei 2026, juni 2026, juli 2026, september 2026, oktober 2026, november 2026 en december 2026 op basis van index (2025=100). Laatste update: 1 december 2026. Prognoses met een andere indexbasis, zoals januari 2026, worden niet meegetoond.",
   "sourcePage": {
-    "title": "Indexcijfer der consumptieprijzen - Inflatievooruitzichten [03/11/2026]",
-    "publicationDate": "2026-11-03",
+    "title": "Indexcijfer der consumptieprijzen - Inflatievooruitzichten [01/12/2026]",
+    "publicationDate": "2026-12-01",
     "inflationOutlook": [
-      "Inflatie: gemiddeld 3,7% in 2026 en 4,4% in 2027, tegenover 2,47% in 2025 en 3,14% in 2024.",
-      "Groei van de gezondheidsindex: gemiddeld 3,3% in 2026 en 4,5% in 2027, tegenover 2,63% in 2025 en 3,28% in 2024."
+      "Inflatie: gemiddeld 3,7% in 2026 en 4,0% in 2027, tegenover 2,47% in 2025 en 3,14% in 2024.",
+      "Groei van de gezondheidsindex: gemiddeld 3,3% in 2026 en 4,2% in 2027, tegenover 2,63% in 2025 en 3,28% in 2024."
     ],
     "pivotalIndex": [
-      "De volgende overschrijding van de spilindex (102,29, basisjaar 2025) zou plaatsvinden plaats in november 2026. Als gevolg daarvan zullen de sociale uitkeringen en de wedden van het overheidspersoneel in februari 2027 geïndexeerd worden.",
-      "De daaropvolgende spilindexen (104,34 en 106,43, basisjaar 2025) worden respectievelijk overschreden in februari 2027 en december 2027."
+      "De volgende overschrijding van de spilindex (102,29, basisjaar 2025) zou plaatsvinden plaats in december 2026. Als gevolg daarvan zullen de sociale uitkeringen en de wedden van het overheidspersoneel in maart 2027 geïndexeerd worden.",
+      "De daaropvolgende spilindex (104,34; basisjaar 2025) wordt overschreden in maart 2027."
     ],
-    "nextUpdate": "1 december 2026 om 14u."
+    "nextUpdate": "2 februari 2027 om 14u."
   },
-  "fetchedAt": "2026-11-11T04:20:57Z",
-  "responseSha256": "9748b422443211389aa4683785d4341d5ca75167353309e68afbf490eabde008",
-  "dataSha256": "bdbe0926ea375a363841042c043e6ac7587ca73bcfd6c23e87fbd62c6bf1eebe",
-  "sourcePageSha256": "484826e598da51cf4096f12a954ef5a266df1e3c104aa9e3f53887a0a289e172",
-  "sourcePageDataSha256": "3414fd250b36bb28f196aadbb704baa5fdfb50fba4dd64548a48aa3a8310499a"
+  "fetchedAt": "2026-12-08T07:57:14Z",
+  "responseSha256": "23ef551d3b36e9cb6bb14ab517ca0818debcc9ada8d0b5588ff794768539b2de",
+  "dataSha256": "7750c64097768f8dc94a2817e5c6a47cdfdee96b4739cfd20025eec402801128",
+  "sourcePageSha256": "2cd265bd5fefe822af0cb02a7902cc160dbacbb3a990cb751b4f6c454f1ed7fd",
+  "sourcePageDataSha256": "ce04295f18df49d6ad60c76281071a15a202bde412f9a93e5807de4f2825264d"
 }

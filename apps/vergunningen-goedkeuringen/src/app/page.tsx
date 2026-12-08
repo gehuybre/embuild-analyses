@@ -4,15 +4,15 @@ import { PressReferences } from "@embuild/shared/components/shared/PressReferenc
 
 const metadata = {
   title: "Vergunningen goedkeuringen",
-  date: "2026-09-08",
+  date: "2026-12-08",
   summary: "Analyse van de goedgekeurde bouwvergunningen.",
-  dataAvailabilityLabel: "mei 2026",
+  dataAvailabilityLabel: "augustus 2026",
   tags: ["vergunningen","bouw"],
   source: {
     provider: "Statbel",
     title: "Bouwvergunningen per gemeente",
     url: "https://statbel.fgov.be/nl/themas/bouwen-wonen/bouwvergunningen",
-    publicationDate: "2026-06-30",
+    publicationDate: "2026-11-30",
   },
 }
 

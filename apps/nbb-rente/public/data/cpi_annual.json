@@ -3,8 +3,8 @@
   "sourceUrl": "https://statbel.fgov.be/nl/themas/consumptieprijzen/consumptieprijsindex",
   "baseYear": 2025,
   "lastMonth": "2026-09",
-  "forecastVintage": "2026-11",
-  "forecastLabel": "november 2026",
+  "forecastVintage": "2026-12",
+  "forecastLabel": "december 2026",
   "forecastSourceUrl": "https://www.plan.be/nl/data/indexcijfer-der-consumptieprijzen",
   "forecastHorizon": "2027-12",
   "years": [
@@ -140,12 +140,12 @@
     },
     {
       "year": 2026,
-      "averageCpi": 103.7267,
+      "averageCpi": 103.6558,
       "forecastMonths": 3
     },
     {
       "year": 2027,
-      "averageCpi": 108.2533,
+      "averageCpi": 107.825,
       "forecastMonths": 12
     }
   ]

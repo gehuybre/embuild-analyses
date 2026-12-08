@@ -12,7 +12,7 @@ const metadata = {
     provider: "Statbel",
     title: "Verkoop van onroerende goederen",
     url: "https://statbel.fgov.be/nl/themas/bouwen-wonen/vastgoedprijzen",
-    publicationDate: "2026-04-30",
+    publicationDate: "2026-09-22",
   },
 }
 

@@ -1,275 +1,5 @@
 [
   {
-    "sheetName": "Nov 25",
-    "forecastMonth": "2025-11",
-    "forecastSortValue": 202511,
-    "forecastYear": 2025,
-    "forecastMonthNumber": 11,
-    "forecastLabel": "november 2025",
-    "sourcePublicationDate": "2025-11-04",
-    "title": "Consumer Price Index - Inflation forecasts - [04/11/2025]",
-    "cpiIndexLabel": "Index (2013=100)",
-    "healthIndexLabel": "Index (2013=100)",
-    "monthlyPoints": [
-      {
-        "period": "2025-01",
-        "sortValue": 202501,
-        "cpiIndex": 135.39,
-        "cpiGrowthRate": 4.08,
-        "healthIndex": 135.52,
-        "healthGrowthRate": 4.09,
-        "smoothedHealthIndex": 131.18,
-        "pivotalIndex": 130.67
-      },
-      {
-        "period": "2025-02",
-        "sortValue": 202502,
-        "cpiIndex": 135.66,
-        "cpiGrowthRate": 3.55,
-        "healthIndex": 135.79,
-        "healthGrowthRate": 3.7,
-        "smoothedHealthIndex": 131.87,
-        "pivotalIndex": 133.28
-      },
-      {
-        "period": "2025-03",
-        "sortValue": 202503,
-        "cpiIndex": 135.56,
-        "cpiGrowthRate": 2.91,
-        "healthIndex": 135.91,
-        "healthGrowthRate": 3.16,
-        "smoothedHealthIndex": 132.53,
-        "pivotalIndex": 133.28
-      },
-      {
-        "period": "2025-04",
-        "sortValue": 202504,
-        "cpiIndex": 134.44,
-        "cpiGrowthRate": 2.55,
-        "healthIndex": 134.77,
-        "healthGrowthRate": 3.0,
-        "smoothedHealthIndex": 132.79,
-        "pivotalIndex": 133.28
-      },
-      {
-        "period": "2025-05",
-        "sortValue": 202505,
-        "cpiIndex": 134.23,
-        "cpiGrowthRate": 2.01,
-        "healthIndex": 134.54,
-        "healthGrowthRate": 2.37,
-        "smoothedHealthIndex": 132.55,
-        "pivotalIndex": 133.28
-      },
-      {
-        "period": "2025-06",
-        "sortValue": 202506,
-        "cpiIndex": 134.7,
-        "cpiGrowthRate": 2.15,
-        "healthIndex": 135.04,
-        "healthGrowthRate": 2.37,
-        "smoothedHealthIndex": 132.36,
-        "pivotalIndex": 133.28
-      },
-      {
-        "period": "2025-07",
-        "sortValue": 202507,
-        "cpiIndex": 135.36,
-        "cpiGrowthRate": 1.92,
-        "healthIndex": 135.6,
-        "healthGrowthRate": 2.08,
-        "smoothedHealthIndex": 132.29,
-        "pivotalIndex": 133.28
-      },
-      {
-        "period": "2025-08",
-        "sortValue": 202508,
-        "cpiIndex": 135.35,
-        "cpiGrowthRate": 1.91,
-        "healthIndex": 135.64,
-        "healthGrowthRate": 2.03,
-        "smoothedHealthIndex": 132.5,
-        "pivotalIndex": 133.28
-      },
-      {
-        "period": "2025-09",
-        "sortValue": 202509,
-        "cpiIndex": 134.95,
-        "cpiGrowthRate": 2.12,
-        "healthIndex": 135.26,
-        "healthGrowthRate": 2.15,
-        "smoothedHealthIndex": 132.68,
-        "pivotalIndex": 133.28
-      },
-      {
-        "period": "2025-10",
-        "sortValue": 202510,
-        "cpiIndex": 135.44,
-        "cpiGrowthRate": 2.0,
-        "healthIndex": 135.76,
-        "healthGrowthRate": 2.11,
-        "smoothedHealthIndex": 132.85,
-        "pivotalIndex": 133.28
-      },
-      {
-        "period": "2025-11",
-        "sortValue": 202511,
-        "cpiIndex": 135.84,
-        "cpiGrowthRate": 2.13,
-        "healthIndex": 136.23,
-        "healthGrowthRate": 2.26,
-        "smoothedHealthIndex": 133.01,
-        "pivotalIndex": 133.28
-      },
-      {
-        "period": "2025-12",
-        "sortValue": 202512,
-        "cpiIndex": 136.07,
-        "cpiGrowthRate": 1.89,
-        "healthIndex": 136.45,
-        "healthGrowthRate": 2.03,
-        "smoothedHealthIndex": 133.21,
-        "pivotalIndex": 133.28
-      },
-      {
-        "period": "2026-01",
-        "sortValue": 202601,
-        "cpiIndex": 137.07,
-        "cpiGrowthRate": 1.24,
-        "healthIndex": 137.4,
-        "healthGrowthRate": 1.39,
-        "smoothedHealthIndex": 133.73,
-        "pivotalIndex": 133.28
-      },
-      {
-        "period": "2026-02",
-        "sortValue": 202602,
-        "cpiIndex": 137.18,
-        "cpiGrowthRate": 1.12,
-        "healthIndex": 137.57,
-        "healthGrowthRate": 1.31,
-        "smoothedHealthIndex": 134.17,
-        "pivotalIndex": 135.95
-      },
-      {
-        "period": "2026-03",
-        "sortValue": 202603,
-        "cpiIndex": 137.27,
-        "cpiGrowthRate": 1.26,
-        "healthIndex": 137.72,
-        "healthGrowthRate": 1.33,
-        "smoothedHealthIndex": 134.54,
-        "pivotalIndex": 135.95
-      },
-      {
-        "period": "2026-04",
-        "sortValue": 202604,
-        "cpiIndex": 136.88,
-        "cpiGrowthRate": 1.81,
-        "healthIndex": 137.33,
-        "healthGrowthRate": 1.9,
-        "smoothedHealthIndex": 134.75,
-        "pivotalIndex": 135.95
-      },
-      {
-        "period": "2026-05",
-        "sortValue": 202605,
-        "cpiIndex": 136.91,
-        "cpiGrowthRate": 2.0,
-        "healthIndex": 137.35,
-        "healthGrowthRate": 2.09,
-        "smoothedHealthIndex": 134.74,
-        "pivotalIndex": 135.95
-      },
-      {
-        "period": "2026-06",
-        "sortValue": 202606,
-        "cpiIndex": 137.04,
-        "cpiGrowthRate": 1.74,
-        "healthIndex": 137.5,
-        "healthGrowthRate": 1.82,
-        "smoothedHealthIndex": 134.73,
-        "pivotalIndex": 135.95
-      },
-      {
-        "period": "2026-07",
-        "sortValue": 202607,
-        "cpiIndex": 137.34,
-        "cpiGrowthRate": 1.46,
-        "healthIndex": 137.79,
-        "healthGrowthRate": 1.62,
-        "smoothedHealthIndex": 134.74,
-        "pivotalIndex": 135.95
-      },
-      {
-        "period": "2026-08",
-        "sortValue": 202608,
-        "cpiIndex": 137.31,
-        "cpiGrowthRate": 1.45,
-        "healthIndex": 137.78,
-        "healthGrowthRate": 1.58,
-        "smoothedHealthIndex": 134.85,
-        "pivotalIndex": 135.95
-      },
-      {
-        "period": "2026-09",
-        "sortValue": 202609,
-        "cpiIndex": 137.12,
-        "cpiGrowthRate": 1.61,
-        "healthIndex": 137.55,
-        "healthGrowthRate": 1.69,
-        "smoothedHealthIndex": 134.9,
-        "pivotalIndex": 135.95
-      },
-      {
-        "period": "2026-10",
-        "sortValue": 202610,
-        "cpiIndex": 137.42,
-        "cpiGrowthRate": 1.46,
-        "healthIndex": 137.88,
-        "healthGrowthRate": 1.56,
-        "smoothedHealthIndex": 135.0,
-        "pivotalIndex": 135.95
-      },
-      {
-        "period": "2026-11",
-        "sortValue": 202611,
-        "cpiIndex": 137.8,
-        "cpiGrowthRate": 1.44,
-        "healthIndex": 138.31,
-        "healthGrowthRate": 1.53,
-        "smoothedHealthIndex": 135.12,
-        "pivotalIndex": 135.95
-      },
-      {
-        "period": "2026-12",
-        "sortValue": 202612,
-        "cpiIndex": 138.01,
-        "cpiGrowthRate": 1.43,
-        "healthIndex": 138.52,
-        "healthGrowthRate": 1.52,
-        "smoothedHealthIndex": 135.3,
-        "pivotalIndex": 135.95
-      }
-    ],
-    "annualPoints": [
-      {
-        "year": 2025,
-        "cpiIndex": 135.2491666666667,
-        "cpiGrowthRate": 2.43045036857521,
-        "healthIndex": 135.5425,
-        "healthGrowthRate": 2.607274883609434
-      },
-      {
-        "year": 2026,
-        "cpiIndex": 137.27916666666667,
-        "cpiGrowthRate": 1.5009334623133697,
-        "healthIndex": 137.725,
-        "healthGrowthRate": 1.6101960639651747
-      }
-    ]
-  },
-  {
     "sheetName": "Dec 25",
     "forecastMonth": "2025-12",
     "forecastSortValue": 202512,
@@ -3236,6 +2966,276 @@
         "cpiGrowthRate": 4.364033678256951,
         "healthIndex": 107.97916666666667,
         "healthGrowthRate": 4.498495931353186
+      }
+    ]
+  },
+  {
+    "sheetName": "Dec 26",
+    "forecastMonth": "2026-12",
+    "forecastSortValue": 202612,
+    "forecastYear": 2026,
+    "forecastMonthNumber": 12,
+    "forecastLabel": "december 2026",
+    "sourcePublicationDate": "2026-12-01",
+    "title": "Consumer Price Index - Inflation forecasts - [01/12/2026]",
+    "cpiIndexLabel": "Index (2025=100)",
+    "healthIndexLabel": "Index (2025=100)",
+    "monthlyPoints": [
+      {
+        "period": "2026-01",
+        "sortValue": 202601,
+        "cpiIndex": 101.17,
+        "cpiGrowthRate": 1.1,
+        "healthIndex": 101.33,
+        "healthGrowthRate": 1.37,
+        "smoothedHealthIndex": 98.73,
+        "pivotalIndex": 100.28
+      },
+      {
+        "period": "2026-02",
+        "sortValue": 202602,
+        "cpiIndex": 101.72,
+        "cpiGrowthRate": 1.45,
+        "healthIndex": 101.84,
+        "healthGrowthRate": 1.68,
+        "smoothedHealthIndex": 99.14,
+        "pivotalIndex": 100.28
+      },
+      {
+        "period": "2026-03",
+        "sortValue": 202603,
+        "cpiIndex": 101.84,
+        "cpiGrowthRate": 1.65,
+        "healthIndex": 101.63,
+        "healthGrowthRate": 1.38,
+        "smoothedHealthIndex": 99.38,
+        "pivotalIndex": 100.28
+      },
+      {
+        "period": "2026-04",
+        "sortValue": 202604,
+        "cpiIndex": 103.34,
+        "cpiGrowthRate": 4.01,
+        "healthIndex": 102.77,
+        "healthGrowthRate": 3.38,
+        "smoothedHealthIndex": 99.85,
+        "pivotalIndex": 100.28
+      },
+      {
+        "period": "2026-05",
+        "sortValue": 202605,
+        "cpiIndex": 103.26,
+        "cpiGrowthRate": 4.08,
+        "healthIndex": 102.69,
+        "healthGrowthRate": 3.48,
+        "smoothedHealthIndex": 100.19,
+        "pivotalIndex": 100.28
+      },
+      {
+        "period": "2026-06",
+        "sortValue": 202606,
+        "cpiIndex": 102.95,
+        "cpiGrowthRate": 3.4,
+        "healthIndex": 102.59,
+        "healthGrowthRate": 2.99,
+        "smoothedHealthIndex": 100.37,
+        "pivotalIndex": 100.28
+      },
+      {
+        "period": "2026-07",
+        "sortValue": 202607,
+        "cpiIndex": 103.6,
+        "cpiGrowthRate": 3.56,
+        "healthIndex": 103.24,
+        "healthGrowthRate": 3.22,
+        "smoothedHealthIndex": 100.77,
+        "pivotalIndex": 102.29
+      },
+      {
+        "period": "2026-08",
+        "sortValue": 202608,
+        "cpiIndex": 104.01,
+        "cpiGrowthRate": 3.97,
+        "healthIndex": 103.49,
+        "healthGrowthRate": 3.44,
+        "smoothedHealthIndex": 100.94,
+        "pivotalIndex": 102.29
+      },
+      {
+        "period": "2026-09",
+        "sortValue": 202609,
+        "cpiIndex": 104.42,
+        "cpiGrowthRate": 4.69,
+        "healthIndex": 103.76,
+        "healthGrowthRate": 4.0,
+        "smoothedHealthIndex": 101.2,
+        "pivotalIndex": 102.29
+      },
+      {
+        "period": "2026-10",
+        "sortValue": 202610,
+        "cpiIndex": 105.37,
+        "cpiGrowthRate": 5.26,
+        "healthIndex": 104.68,
+        "healthGrowthRate": 4.53,
+        "smoothedHealthIndex": 101.72,
+        "pivotalIndex": 102.29
+      },
+      {
+        "period": "2026-11",
+        "sortValue": 202611,
+        "cpiIndex": 105.79,
+        "cpiGrowthRate": 5.09,
+        "healthIndex": 105.41,
+        "healthGrowthRate": 4.7,
+        "smoothedHealthIndex": 102.25,
+        "pivotalIndex": 102.29
+      },
+      {
+        "period": "2026-12",
+        "sortValue": 202612,
+        "cpiIndex": 106.4,
+        "cpiGrowthRate": 5.63,
+        "healthIndex": 106.07,
+        "healthGrowthRate": 5.21,
+        "smoothedHealthIndex": 102.88,
+        "pivotalIndex": 102.29
+      },
+      {
+        "period": "2027-01",
+        "sortValue": 202701,
+        "cpiIndex": 107.02,
+        "cpiGrowthRate": 5.78,
+        "healthIndex": 106.67,
+        "healthGrowthRate": 5.27,
+        "smoothedHealthIndex": 103.59,
+        "pivotalIndex": 104.34
+      },
+      {
+        "period": "2027-02",
+        "sortValue": 202702,
+        "cpiIndex": 107.29,
+        "cpiGrowthRate": 5.48,
+        "healthIndex": 106.98,
+        "healthGrowthRate": 5.05,
+        "smoothedHealthIndex": 104.16,
+        "pivotalIndex": 104.34
+      },
+      {
+        "period": "2027-03",
+        "sortValue": 202703,
+        "cpiIndex": 107.18,
+        "cpiGrowthRate": 5.24,
+        "healthIndex": 106.95,
+        "healthGrowthRate": 5.23,
+        "smoothedHealthIndex": 104.53,
+        "pivotalIndex": 104.34
+      },
+      {
+        "period": "2027-04",
+        "sortValue": 202704,
+        "cpiIndex": 107.44,
+        "cpiGrowthRate": 3.97,
+        "healthIndex": 107.2,
+        "healthGrowthRate": 4.31,
+        "smoothedHealthIndex": 104.81,
+        "pivotalIndex": 106.43
+      },
+      {
+        "period": "2027-05",
+        "sortValue": 202705,
+        "cpiIndex": 107.61,
+        "cpiGrowthRate": 4.21,
+        "healthIndex": 107.39,
+        "healthGrowthRate": 4.58,
+        "smoothedHealthIndex": 104.99,
+        "pivotalIndex": 106.43
+      },
+      {
+        "period": "2027-06",
+        "sortValue": 202706,
+        "cpiIndex": 107.63,
+        "cpiGrowthRate": 4.55,
+        "healthIndex": 107.42,
+        "healthGrowthRate": 4.71,
+        "smoothedHealthIndex": 105.1,
+        "pivotalIndex": 106.43
+      },
+      {
+        "period": "2027-07",
+        "sortValue": 202707,
+        "cpiIndex": 108.06,
+        "cpiGrowthRate": 4.31,
+        "healthIndex": 107.91,
+        "healthGrowthRate": 4.52,
+        "smoothedHealthIndex": 105.33,
+        "pivotalIndex": 106.43
+      },
+      {
+        "period": "2027-08",
+        "sortValue": 202708,
+        "cpiIndex": 108.04,
+        "cpiGrowthRate": 3.87,
+        "healthIndex": 107.87,
+        "healthGrowthRate": 4.23,
+        "smoothedHealthIndex": 105.49,
+        "pivotalIndex": 106.43
+      },
+      {
+        "period": "2027-09",
+        "sortValue": 202709,
+        "cpiIndex": 107.93,
+        "cpiGrowthRate": 3.36,
+        "healthIndex": 107.84,
+        "healthGrowthRate": 3.93,
+        "smoothedHealthIndex": 105.6,
+        "pivotalIndex": 106.43
+      },
+      {
+        "period": "2027-10",
+        "sortValue": 202710,
+        "cpiIndex": 108.22,
+        "cpiGrowthRate": 2.7,
+        "healthIndex": 108.08,
+        "healthGrowthRate": 3.25,
+        "smoothedHealthIndex": 105.77,
+        "pivotalIndex": 106.43
+      },
+      {
+        "period": "2027-11",
+        "sortValue": 202711,
+        "cpiIndex": 108.67,
+        "cpiGrowthRate": 2.72,
+        "healthIndex": 108.57,
+        "healthGrowthRate": 3.0,
+        "smoothedHealthIndex": 105.93,
+        "pivotalIndex": 106.43
+      },
+      {
+        "period": "2027-12",
+        "sortValue": 202712,
+        "cpiIndex": 108.81,
+        "cpiGrowthRate": 2.27,
+        "healthIndex": 108.73,
+        "healthGrowthRate": 2.51,
+        "smoothedHealthIndex": 106.14,
+        "pivotalIndex": 106.43
+      }
+    ],
+    "annualPoints": [
+      {
+        "year": 2026,
+        "cpiIndex": 103.65583333333335,
+        "cpiGrowthRate": 3.6575609593493263,
+        "healthIndex": 103.29166666666664,
+        "healthGrowthRate": 3.282199131746233
+      },
+      {
+        "year": 2027,
+        "cpiIndex": 107.825,
+        "cpiGrowthRate": 4.022124498540824,
+        "healthIndex": 107.63416666666667,
+        "healthGrowthRate": 4.2041145623235465
       }
     ]
   }

@@ -12,7 +12,7 @@ const metadata = {
     provider: "Statbel",
     title: "Maandelijkse faillissementen per activiteitssector",
     url: "https://statbel.fgov.be/nl/themas/ondernemingen/faillissementen/maandelijkse-faillissementen",
-    publicationDate: "2026-04-17",
+    publicationDate: "2026-11-13",
   },
 }
 
