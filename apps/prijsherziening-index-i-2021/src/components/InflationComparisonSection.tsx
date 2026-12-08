@@ -45,9 +45,16 @@ function signed(value: number, digits = 1): string {
   return `${value >= 0 ? "+" : ""}${fmt(value, digits)}`
 }
 
+export type InflationPart = "cumulatief" | "jaarlijks"
+
 export function InflationComparisonSection({
-  monthlyData, initial = {},
-}: { monthlyData: MaterialIndex[]; initial?: InflationComparisonParams }) {
+  monthlyData, initial = {}, part,
+}: { monthlyData: MaterialIndex[]; initial?: InflationComparisonParams; part?: InflationPart }) {
+  const showCumulative = !part || part === "cumulatief"
+  const showYearly = !part || part === "jaarlijks"
+  const sectionId = part === "cumulatief" ? "inflatie-cumulatief" : part === "jaarlijks" ? "inflatie-jaarlijks" : "inflatie-vergelijking"
+  const sectionTitle = part === "cumulatief" ? "Prijsherziening en inflatie, cumulatief"
+    : part === "jaarlijks" ? "Prijsherziening en inflatie per jaar" : "Prijsherziening versus inflatie"
   const { data, loading, error } = useJsonBundle<{ labor: LaborIndex[]; cpi: CpiMonthly }>({
     labor: "/data/labor_indices.json",
     cpi: "/data/cpi_monthly.json",
@@ -152,13 +159,13 @@ export function InflationComparisonSection({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-2xl font-bold">Prijsherziening versus inflatie</h2>
+        <h2 className="text-2xl font-bold">{sectionTitle}</h2>
         <ExportButtons
             data={exportData}
             periodHeaders={["Herzieningsmaand"]}
-            title="Prijsherziening versus inflatie"
+            title={sectionTitle}
             slug="prijsherziening-index-i-2021"
-            sectionId="inflatie-vergelijking"
+            sectionId={sectionId}
             viewType={view}
             dataSource={`FOD Economie (I-2021, S/s); ${data?.cpi.source ?? "Statbel"}`}
             dataSourceUrl="https://economie.fgov.be/nl/themas/ondernemingen/specifieke-sectoren/bouw/prijsherzieningsindexen"
@@ -216,7 +223,7 @@ export function InflationComparisonSection({
           ))}
         </div>
 
-        <Card>
+        {showCumulative && <Card>
           <CardHeader>
             <CardTitle>Prijsherziening en inflatie, start = 100 in {monthLabel(start)}</CardTitle>
           </CardHeader>
@@ -258,8 +265,8 @@ export function InflationComparisonSection({
               </div>
             )}
           </CardContent>
-        </Card>
-        <Card>
+        </Card>}
+        {showYearly && <Card>
           <CardHeader>
             <CardTitle>Prijsherziening en inflatie per jaar</CardTitle>
           </CardHeader>
@@ -298,7 +305,7 @@ export function InflationComparisonSection({
               </table>
             )}
           </CardContent>
-        </Card>
+        </Card>}
         <p className="text-xs text-muted-foreground">
           Bronnen: FOD Economie (index I-2021, S/s-waarden) en {data!.cpi.source} (basis {data!.cpi.baseYear} = 100). Illustratie met de standaardverdeling,
           geen contractadvies en geen vervanging van de officiële berekening.

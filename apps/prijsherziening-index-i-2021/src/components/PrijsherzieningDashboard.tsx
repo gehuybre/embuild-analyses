@@ -72,7 +72,7 @@ function formatPct(n: number): string {
   return `${sign}${n.toFixed(1)}%`
 }
 
-export type DashboardSection = "evolutie" | "s-waarden" | "inflatie-vergelijking"
+export type DashboardSection = "evolutie" | "s-waarden" | "inflatie-vergelijking" | "inflatie-cumulatief" | "inflatie-jaarlijks"
 
 export type DashboardInitialState = {
   view?: "chart" | "table"
@@ -560,6 +560,8 @@ export function PrijsherzieningDashboard({ section, initial = {} }: { section?: 
       {show("s-waarden") && <LaborIndexChart initial={initial.labor} />}
       {!section && <PriceRevisionCalculator monthlyData={monthlyData} />}
       {show("inflatie-vergelijking") && <InflationComparisonSection monthlyData={monthlyData} initial={initial.comparison} />}
+      {section === "inflatie-cumulatief" && <InflationComparisonSection monthlyData={monthlyData} initial={initial.comparison} part="cumulatief" />}
+      {section === "inflatie-jaarlijks" && <InflationComparisonSection monthlyData={monthlyData} initial={initial.comparison} part="jaarlijks" />}
     </div>
   )
 }

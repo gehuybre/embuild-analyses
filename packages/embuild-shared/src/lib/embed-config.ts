@@ -399,6 +399,18 @@ export const EMBED_CONFIGS: AnalysisEmbedConfig[] = [
         component: "PrijsherzieningDashboard",
         height: 900,
       },
+      "inflatie-cumulatief": {
+        type: "custom",
+        title: "Prijsherziening en inflatie, cumulatief",
+        component: "PrijsherzieningDashboard",
+        height: 760,
+      },
+      "inflatie-jaarlijks": {
+        type: "custom",
+        title: "Prijsherziening en inflatie per jaar",
+        component: "PrijsherzieningDashboard",
+        height: 720,
+      },
     },
   },
   {

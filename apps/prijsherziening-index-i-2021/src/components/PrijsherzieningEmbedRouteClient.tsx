@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation"
 import { PrijsherzieningDashboard, type DashboardInitialState, type DashboardSection } from "@/components/PrijsherzieningDashboard"
 
 const SLUG = "prijsherziening-index-i-2021"
-const SECTIONS: readonly DashboardSection[] = ["evolutie", "s-waarden", "inflatie-vergelijking"]
+const SECTIONS: readonly DashboardSection[] = ["evolutie", "s-waarden", "inflatie-vergelijking", "inflatie-cumulatief", "inflatie-jaarlijks"]
 
 function prefixedParam(searchParams: URLSearchParams, key: string): string | null {
   return searchParams.get(`${SLUG}.${key}`) ?? searchParams.get(key)
