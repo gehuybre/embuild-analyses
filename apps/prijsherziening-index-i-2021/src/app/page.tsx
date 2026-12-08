@@ -3,7 +3,7 @@ import { PrijsherzieningDashboard } from "@/components/PrijsherzieningDashboard"
 import { PressReferences } from "@embuild/shared/components/shared/PressReferences"
 
 const metadata = {
-  title: "Prijsherzieningsindex I 2021",
+  title: "Prijsherzieningsindexen in de bouwsector",
   date: "2026-12-08",
   summary: "Maandelijkse evolutie van de prijsherzieningsindex I 2021 voor de bouwsector, met calculator voor prijsherziening.",
   dataAvailabilityLabel: "oktober 2026",

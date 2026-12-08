@@ -22,8 +22,6 @@ type CpiMonthly = {
 
 export type InflationComparisonParams = {
   start?: string | null
-  laborShare?: number | null
-  materialShare?: number | null
   category?: string | null
   size?: string | null
   view?: "chart" | "table"
@@ -31,6 +29,8 @@ export type InflationComparisonParams = {
 
 const MONTHS = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
 const DEFAULT_START = "2021-01"
+const LABOR_SHARE = 40
+const MATERIAL_SHARE = 40
 const selectClass = "h-9 rounded-md border bg-background px-3 text-sm"
 
 function monthLabel(period: string): string {
@@ -53,8 +53,6 @@ export function InflationComparisonSection({
     cpi: "/data/cpi_monthly.json",
   })
   const [start, setStart] = React.useState(initial.start ?? DEFAULT_START)
-  const [laborShare, setLaborShare] = React.useState(initial.laborShare ?? 40)
-  const [materialShare, setMaterialShare] = React.useState(initial.materialShare ?? 40)
   const [category, setCategory] = React.useState(initial.category ?? "D")
   const [size, setSize] = React.useState(initial.size ?? LABOR_SIZES[0].value)
   const [view, setView] = React.useState<"chart" | "table">(initial.view ?? "chart")
@@ -94,7 +92,7 @@ export function InflationComparisonSection({
       const price = cpi.get(month.slice(0, 7))
       if (!s || !I || !price) continue
       const result = calculateRevision({
-        price: 100, laborShare: laborShare / 100, materialShare: materialShare / 100,
+        price: 100, laborShare: LABOR_SHARE / 100, materialShare: MATERIAL_SHARE / 100,
         initialLabor: S.value, revisionLabor: s.value,
         materials: [{ id: materials.id, label: materials.label, weight: 1, initial: I0.value, revision: I.value }],
       })
@@ -104,7 +102,7 @@ export function InflationComparisonSection({
       out.push({ period, label: monthLabel(period), revision, inflation, gap: revision - inflation, forecast: price.forecast })
     }
     return out
-  }, [materials, laborRows, startOptions, start, laborShare, materialShare, cpi])
+  }, [materials, laborRows, startOptions, start, cpi])
 
   // Per calendar year: a contract starting in January, revised 12 months later (or at the latest available month).
   // Independent of the chosen start month, so the yearly comparison is not driven by the entry point.
@@ -128,7 +126,7 @@ export function InflationComparisonSection({
       const price = cpi.get(endMonth.slice(0, 7))
       if (!S || !s || !I0 || !I || !cpi0 || !price) continue
       const result = calculateRevision({
-        price: 100, laborShare: laborShare / 100, materialShare: materialShare / 100,
+        price: 100, laborShare: LABOR_SHARE / 100, materialShare: MATERIAL_SHARE / 100,
         initialLabor: S.value, revisionLabor: s.value,
         materials: [{ id: materials.id, label: materials.label, weight: 1, initial: I0.value, revision: I.value }],
       })
@@ -138,10 +136,9 @@ export function InflationComparisonSection({
       out.push({ year: String(year), revision, inflation, gap: revision - inflation, end: to, partial: to !== wanted, forecast: price.forecast })
     }
     return out
-  }, [materials, laborRows, startOptions, laborShare, materialShare, cpi])
+  }, [materials, laborRows, startOptions, cpi])
 
   const latest = rows.at(-1)
-  const invalidShares = laborShare + materialShare > 100
   const exportData = rows.map(row => ({
     label: row.label, value: Number(row.revision.toFixed(2)), periodCells: [row.label],
     "Prijsherziening (index, start = 100)": Number(row.revision.toFixed(2)),
@@ -149,7 +146,7 @@ export function InflationComparisonSection({
     "Verschil (procentpunt)": Number(row.gap.toFixed(2)),
   }))
   const embedParams = {
-    view, start, lonen: laborShare, materialen: materialShare, categorie: category, grootte: size,
+    view, start, categorie: category, grootte: size,
   }
 
   return (
@@ -174,14 +171,6 @@ export function InflationComparisonSection({
             {startOptions.slice(0, -1).map(period => <option key={period} value={period}>{monthLabel(period)}</option>)}
           </select>
         </label>
-        <label className="space-y-1 text-sm font-medium">Aandeel lonen (%)
-          <input type="number" min={0} max={100} step={5} className={`${selectClass} block w-28`} value={laborShare}
-            onChange={event => setLaborShare(Number(event.target.value))} />
-        </label>
-        <label className="space-y-1 text-sm font-medium">Aandeel materialen (%)
-          <input type="number" min={0} max={100} step={5} className={`${selectClass} block w-28`} value={materialShare}
-            onChange={event => setMaterialShare(Number(event.target.value))} />
-        </label>
         <label className="space-y-1 text-sm font-medium">Categorie
           <select className={`${selectClass} block`} value={category} onChange={event => setCategory(event.target.value)}>
             {LABOR_CATEGORIES.map(item => <option key={item.code} value={item.code}>Categorie {item.code}</option>)}
@@ -192,13 +181,10 @@ export function InflationComparisonSection({
             {LABOR_SIZES.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}
           </select>
         </label>
-        <p className="pb-2 text-sm text-muted-foreground">Vast deel: {fmt(Math.max(0, 100 - laborShare - materialShare), 0)}%</p>
       </div>
 
       {loading ? <p role="status">Gegevens laden...</p> : error ? (
         <p role="alert" className="text-sm text-destructive">Gegevens konden niet worden geladen: {error}</p>
-      ) : invalidShares ? (
-        <p role="alert" className="text-sm text-destructive">De aandelen lonen en materialen mogen samen niet meer dan 100% zijn.</p>
       ) : !latest ? (
         <p role="status" className="text-sm">Voor deze selectie zijn geen waarden beschikbaar.</p>
       ) : <>

@@ -35,8 +35,6 @@ export function PrijsherzieningEmbedRouteClient({ section }: { section: string }
       comparison: {
         view,
         start: start && /^\d{4}-\d{2}$/.test(start) ? start : null,
-        laborShare: numberParam(prefixedParam(searchParams, "lonen")),
-        materialShare: numberParam(prefixedParam(searchParams, "materialen")),
         category: prefixedParam(searchParams, "categorie"),
         size: prefixedParam(searchParams, "grootte"),
       },

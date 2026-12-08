@@ -16,7 +16,7 @@ const geistMono = Roboto_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Prijsherzieningsindex I 2021",
+  title: "Prijsherzieningsindexen in de bouwsector",
   description: "Maandelijkse evolutie van de prijsherzieningsindex I 2021 voor de bouwsector, met calculator voor prijsherziening.",
 };
 

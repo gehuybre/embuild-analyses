@@ -81,7 +81,7 @@ python -m unittest discover -s tests -p test_convert_project_update.py
 | inschrijvingen-onderwijs | Inschrijvingen in het hoger onderwijs in Vlaanderen | 3086 | MDX, Maps |
 | nbb-rente | Hypothecaire rente in België | 3082 | MDX |
 | portal | portal | 3000 | — |
-| prijsherziening-index-i-2021 | Prijsherzieningsindex I 2021 | 3041 | MDX |
+| prijsherziening-index-i-2021 | Prijsherzieningsindexen in de bouwsector | 3041 | MDX |
 | silc-energie-2023 | SILC 2023: Energie-efficiëntie van Huishoudens in België | 3058 | MDX, Maps |
 | sociaal-wonen | Sociale huurplanning per woonmaatschappij | 3097 | — |
 | starters-stoppers | Starters en stoppers | 3096 | MDX |
