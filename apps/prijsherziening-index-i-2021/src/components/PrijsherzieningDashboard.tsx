@@ -316,14 +316,6 @@ export function PrijsherzieningDashboard({ section, initial = {} }: { section?: 
   return (
     <div className="space-y-6">
       {!section && <>
-      {/* Date info under title (no card) */}
-      <div className="text-sm text-muted-foreground space-y-1">
-        {metadataData.latest_data_date && (
-          <p>Recentste data: {formatDate(metadataData.latest_data_date)}</p>
-        )}
-        <p>Data laatst bijgewerkt op: {formatDate(metadataData.last_updated)}</p>
-      </div>
-
       {/* Summary cards: biggest riser, biggest faller, overall index */}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
         <Card>

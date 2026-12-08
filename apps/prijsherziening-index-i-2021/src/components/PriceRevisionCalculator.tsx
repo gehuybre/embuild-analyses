@@ -69,8 +69,8 @@ function PriceRevisionForm({ monthlyData }: { monthlyData: MaterialIndex[] }) {
   const [initialDate, setInitialDate] = React.useState("")
   const [revisionDate, setRevisionDate] = React.useState("")
   const [price, setPrice] = React.useState("100000")
-  const [laborShare, setLaborShare] = React.useState("40")
-  const [materialShare, setMaterialShare] = React.useState("40")
+  const laborShare = "40"
+  const materialShare = "40"
 
   const laborRows = React.useMemo(
     () => (data?.labor ?? []).filter(row => row.regime === REGIME
@@ -162,35 +162,14 @@ function PriceRevisionForm({ monthlyData }: { monthlyData: MaterialIndex[] }) {
                 {CATEGORIES.map(option => <li key={option.code}><strong>Categorie {option.code}:</strong> {option.description} [RSZ-kencijfer {option.rsz}].</li>)}
               </ul>
             </details>
+            {earliestDate && <p className="text-xs text-muted-foreground">Vanaf: {earliestDate.split("-").reverse().join("/")}</p>}
             <div className="grid gap-3 md:grid-cols-2">
               {[
-                { id: "initialDate", label: "Aanbestedings- / contractdatum", value: initialDate, setValue: setInitialDate, name: "Loonwaarde bij aanvang (S)", row: S, initial: true },
-                { id: "revisionDate", label: "Herzieningsdatum", value: revisionDate, setValue: setRevisionDate, name: "Loonwaarde bij herziening (s)", row: s, initial: false },
+                { id: "initialDate", label: "Aanbestedings- / contractdatum", value: initialDate, setValue: setInitialDate },
+                { id: "revisionDate", label: "Herzieningsdatum", value: revisionDate, setValue: setRevisionDate },
               ].map(field => (
-                <div key={field.id} className="space-y-2">
-                  <CalculatorDateInput label={field.label} value={field.value} onChange={field.setValue} minDate={earliestDate} />
-                  <div className="rounded-md border px-3 py-2">
-                    <p className="text-sm"><span className="font-medium">{field.name}:</span>{" "}
-                      {field.row ? field.row.value.toLocaleString("nl-BE", { minimumFractionDigits: 3 }) : field.value ? "geen geldige waarde beschikbaar" : "kies een datum"}</p>
-                    <LaborSource row={field.row} initial={field.initial} />
-                  </div>
-                </div>
+                <CalculatorDateInput key={field.id} label={field.label} value={field.value} onChange={field.setValue} />
               ))}
-            </div>
-            <div className="grid gap-4 md:grid-cols-3">
-              {[
-                { id: "laborShare", label: "Aandeel lonen (%)", value: laborShare, setValue: setLaborShare },
-                { id: "materialShare", label: "Aandeel materialen (%)", value: materialShare, setValue: setMaterialShare },
-              ].map(field => (
-                <div key={field.id} className="space-y-1">
-                  <Label htmlFor={inputId(field.id)}>{field.label}</Label>
-                  <Input id={inputId(field.id)} type="number" min="0" max="100" step="0.01" value={field.value} onChange={event => field.setValue(event.target.value)} />
-                </div>
-              ))}
-              <div className="space-y-1">
-                <Label htmlFor={inputId("fixedShare")}>Vast deel (%)</Label>
-                <Input id={inputId("fixedShare")} readOnly value={Number.isFinite(fixedShare) ? pct(100 * fixedShare) : ""} />
-              </div>
             </div>
             <section role="status" aria-label="Resultaat prijsherziening" className="rounded-lg border bg-muted px-4 py-3 space-y-1">
               <h3 className="font-semibold">Resultaat prijsherziening</h3>
@@ -207,12 +186,6 @@ function PriceRevisionForm({ monthlyData }: { monthlyData: MaterialIndex[] }) {
             <details className="rounded-md border p-3">
               <summary className="cursor-pointer text-sm font-medium">Berekening en bronnen</summary>
               <div className="mt-3 space-y-3 text-sm">
-                <p>Materiaalreferenties gebruiken de voorafgaande maand ({initialMonth ? monthLabel(initialMonth) : "kies een contractdatum"} → {revisionMonth ? monthLabel(revisionMonth) : "kies een herzieningsdatum"}). Geen interpolatie of vervanging door oudere maanden.</p>
-                <p className="text-xs text-muted-foreground">
-                  S/s: {laborRows.length ? `${dateLabel(laborRows[0].effective_date)} – ${dateLabel(laborRows[laborRows.length - 1].effective_date)}` : "geen waarden beschikbaar"}.
-                  S gebruikt de afzonderlijke ingangsdatum voor aanbestedingen; er worden niet nogmaals tien dagen afgetrokken.
-                  Vóór 2011 gebruikt de bron één gezamenlijke klasse voor werkgevers met 10 of meer werklieden.
-                </p>
                 <p>S = {S?.value.toLocaleString("nl-BE", { minimumFractionDigits: 3 }) ?? "niet beschikbaar"}; s = {s?.value.toLocaleString("nl-BE", { minimumFractionDigits: 3 }) ?? "niet beschikbaar"}. {a === 0 && "Lonen tellen niet mee (0%)."}</p>
                 <LaborSource row={S} initial /><LaborSource row={s} initial={false} />
                 {selectedMaterials.map(row => (
@@ -220,13 +193,7 @@ function PriceRevisionForm({ monthlyData }: { monthlyData: MaterialIndex[] }) {
                     <p className="font-medium">{row.series?.label ?? "Nog geen materiaal gekozen"}</p>
                     <p>{initialMonth ? monthLabel(initialMonth) : "Aanvang"}: {row.initial?.value.toLocaleString("nl-BE", { maximumFractionDigits: 6 }) ?? "niet beschikbaar"}
                       {" "}→ {revisionMonth ? monthLabel(revisionMonth) : "Herziening"}: {row.revision?.value.toLocaleString("nl-BE", { maximumFractionDigits: 6 }) ?? "niet beschikbaar"}.</p>
-                    {row.series && <>
-                      <p className="text-xs text-muted-foreground">{row.series.note}</p>
-                      <p className="text-xs text-muted-foreground">Beschikbare materiaalmaanden: {row.series.observations.length
-                        ? `${monthLabel(row.series.observations.reduce((first, item) => item.date < first ? item.date : first, row.series.observations[0].date))} – ${monthLabel(row.series.observations.reduce((last, item) => item.date > last ? item.date : last, row.series.observations[0].date))}`
-                        : "geen waarden"}.</p>
-                      <a className={linkClass} href={row.series.source_url} target="_blank" rel="noopener noreferrer">Controleer de bron</a>
-                    </>}
+                    {row.series && <a className={linkClass} href={row.series.source_url} target="_blank" rel="noopener noreferrer">Controleer de bron</a>}
                   </div>
                 ))}
                 {result && (
@@ -243,10 +210,6 @@ function PriceRevisionForm({ monthlyData }: { monthlyData: MaterialIndex[] }) {
                     </table>
                   </div>
                 )}
-                <p className="text-xs text-muted-foreground">
-                  Zoals in Revtool: veranderingen per index en de resultaatfactor worden op vijf decimalen afgerond, het bedrag op twee.
-                  De som van aandelen lonen en materialen mag niet boven 100% uitkomen. De standaard 40/40/20 is een voorbeeld, geen contractadvies.
-                </p>
               </div>
             </details>
           </>

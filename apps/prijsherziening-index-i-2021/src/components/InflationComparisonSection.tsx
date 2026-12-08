@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@embuild/shared/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@embuild/shared/components/ui/card"
 import { ExportButtons } from "@embuild/shared/components/shared/ExportButtons"
 import { CHART_SERIES_COLORS, CHART_THEME } from "@embuild/shared/lib/chart-theme"
 import { useJsonBundle } from "@embuild/shared/lib/use-json-bundle"
@@ -168,14 +168,6 @@ export function InflationComparisonSection({
             embedParams={embedParams}
           />
       </div>
-      <p className="text-sm text-muted-foreground">
-        Wat levert de prijsherziening volgens de standaardcalculator op ten opzichte van de algemene inflatie (consumptieprijsindex)?
-        Beide reeksen starten op 100 in de gekozen startmaand. De prijsherziening volgt de formule P = P₀ × (a × s/S + b × i/I + c) met
-        de standaardindex I-2021; de inflatie is de evolutie van de consumptieprijsindex van Statbel, dezelfde reeks als in de analyse{" "}
-        <a className="underline underline-offset-2" href="https://analyses-u.pages.dev/analyses/nbb-rente/" target="_blank" rel="noopener noreferrer">NBB-rente</a>.
-        Voor materialen en inflatie wordt telkens de voorgaande maand gebruikt, zoals in de calculator.
-      </p>
-
       <div className="flex flex-wrap items-end gap-3">
         <label className="space-y-1 text-sm font-medium">Startmaand (contractdatum)
           <select className={`${selectClass} block`} value={start} onChange={event => setStart(event.target.value)}>
@@ -241,10 +233,6 @@ export function InflationComparisonSection({
         <Card>
           <CardHeader>
             <CardTitle>Prijsherziening en inflatie, start = 100 in {monthLabel(start)}</CardTitle>
-            <CardDescription>
-              Standaardformule met {laborShare}% lonen (categorie {category}), {materialShare}% materialen (I-2021) en {Math.max(0, 100 - laborShare - materialShare)}% vast deel.
-              {rows.some(row => row.forecast) ? ` Inflatie na ${monthLabel(data!.cpi.lastActualMonth)} is gebaseerd op de prognose van het Federaal Planbureau (${data!.cpi.forecastLabel}).` : ""}
-            </CardDescription>
           </CardHeader>
           <CardContent>
             {view === "chart" ? (
@@ -288,11 +276,6 @@ export function InflationComparisonSection({
         <Card>
           <CardHeader>
             <CardTitle>Prijsherziening en inflatie per jaar</CardTitle>
-            <CardDescription>
-              Voor elk jaar een contract dat start in januari, herzien na 12 maanden (procentuele stijging). Dit is onafhankelijk van de gekozen startmaand hierboven.
-              {yearly.some(row => row.partial) ? ` Het laatste jaar loopt tot ${monthLabel(yearly.at(-1)!.end)}.` : ""}
-              {yearly.some(row => row.forecast) ? " Inflatie die op prognose steunt is gemarkeerd met *." : ""}
-            </CardDescription>
           </CardHeader>
           <CardContent>
             {view === "chart" ? (

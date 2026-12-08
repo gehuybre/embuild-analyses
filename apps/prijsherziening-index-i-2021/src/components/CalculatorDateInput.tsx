@@ -44,7 +44,6 @@ export function CalculatorDateInput({ label, value, onChange, minDate }: {
           {Array.from({ length: lastYear - (minDate ? Number(minDate.slice(0, 4)) : 2007) + 1 }, (_, i) => String(lastYear - i)).map(option => <option key={option} value={option}>{option}</option>)}
         </select>
       </div>
-      {minDate && <p className="text-xs text-muted-foreground">Vroegst mogelijk: {minDate.split("-").reverse().join("/")}.</p>}
     </fieldset>
   )
 }
