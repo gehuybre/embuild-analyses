@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Calculator } from "lucide-react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@embuild/shared/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@embuild/shared/components/ui/card"
 import { Input } from "@embuild/shared/components/ui/input"
 import { Label } from "@embuild/shared/components/ui/label"
 import { getLocalPublicPath } from "@embuild/shared/lib/path-utils"
@@ -81,6 +81,11 @@ function PriceRevisionForm({ monthlyData }: { monthlyData: MaterialIndex[] }) {
   )
   const materialSeries = React.useMemo(
     () => liveMaterialSeries(monthlyData).filter(row => row.id === "Index I-2021"), [monthlyData])
+  // I-2021 starts with its base month (nov 2020); the reference month is the month before the date, so the earliest usable date is the first day of the following month.
+  const firstReferenceMonth = materialSeries[0]?.observations.reduce((first, item) => item.date < first ? item.date : first, materialSeries[0].observations[0].date)
+  const earliestDate = firstReferenceMonth
+    ? `${firstReferenceMonth.slice(0, 4)}-${firstReferenceMonth.slice(5, 7)}-01`.replace(/^(\d{4})-(\d{2})/, (_, y, m) => Number(m) === 12 ? `${Number(y) + 1}-01` : `${y}-${String(Number(m) + 1).padStart(2, "0")}`)
+    : ""
   const initialMonth = previousMaterialMonth(initialDate)
   const revisionMonth = previousMaterialMonth(revisionDate)
   const S = findLaborIndex(laborRows, initialDate, true)
@@ -107,8 +112,9 @@ function PriceRevisionForm({ monthlyData }: { monthlyData: MaterialIndex[] }) {
   })
   let validation = ""
   if (!initialDate || !revisionDate) validation = "Kies een aanvangsdatum en een herzieningsdatum om te berekenen."
-  else if (initialDate < "2007-06-11") validation = "Deze calculator is alleen voor offerten vanaf 11/06/2007."
   else if (!initialMonth || !revisionMonth) validation = "Vul twee geldige datums in."
+  else if (earliestDate && initialDate < earliestDate) validation = `Index I-2021 bestaat pas vanaf ${monthLabel(firstReferenceMonth!)} (basismaand). De aanvangsdatum kan daarom niet vóór ${dateLabel(earliestDate)} liggen.`
+  else if (earliestDate && revisionDate < earliestDate) validation = `Index I-2021 bestaat pas vanaf ${monthLabel(firstReferenceMonth!)}. De herzieningsdatum kan daarom niet vóór ${dateLabel(earliestDate)} liggen.`
   else if (revisionDate < initialDate) validation = "De herzieningsdatum mag niet vóór de aanvangsdatum liggen."
   else if (b > 0 && selectedMaterials.some(row => !row.series)) validation = "Kies voor elke regel een beschikbare materiaalreeks of verwijder de regel."
   else if (!calculation.ok) validation = calculation.error
@@ -116,103 +122,77 @@ function PriceRevisionForm({ monthlyData }: { monthlyData: MaterialIndex[] }) {
 
   return (
     <Card role="region" aria-label={title}>
-      <CardHeader>
+      <CardHeader className="pb-2">
         <CardTitle className="flex items-center gap-2"><Calculator className="h-5 w-5 shrink-0" /><h2>{title}</h2></CardTitle>
-        <CardDescription>Bereken met S/s en uitsluitend de officiële, vaste samenstelling van I-2021.</CardDescription>
       </CardHeader>
-      <CardContent className="space-y-4">
-        <aside aria-label="Disclaimer" className="rounded-md border border-amber-500/50 bg-amber-50 p-4 text-sm text-amber-950 dark:bg-amber-950/30 dark:text-amber-100 space-y-2">
-          <p className="font-semibold">Uitsluitend voor studiedoeleinden — niet voor werkelijke projecten</p>
-          <p>
-            Deze app, de gegevens en de berekeningsresultaten mogen uitsluitend voor studie- en educatieve doeleinden worden gebruikt.
-            Ze zijn niet geschikt voor toepassing op werkelijke projecten, offertes, contracten, facturen of afrekeningen.
+      <CardContent className="space-y-2 pb-4">
+        <details aria-label="Disclaimer" className="rounded-md border border-amber-500/50 bg-amber-50 px-3 py-1.5 text-xs text-amber-950 dark:bg-amber-950/30 dark:text-amber-100">
+          <summary className="cursor-pointer font-semibold">Uitsluitend voor studiedoeleinden, niet voor werkelijke projecten, offertes, contracten, facturen of afrekeningen</summary>
+          <p className="mt-1">
+            Geen garantie op juistheid, volledigheid of actualiteit; voor zover wettelijk toegestaan geen aansprakelijkheid voor schade door gebruik.
+            Controleer altijd de <a className={linkClass} href={SOURCE} target="_blank" rel="noopener noreferrer">officiële bronnen van FOD Economie</a> en
+            uw contractbepalingen. Dit vervangt geen officiële berekening of professioneel advies.
           </p>
-          <p>
-            Wij geven geen garantie voor de juistheid, volledigheid of actualiteit van de gegevens en resultaten en aanvaarden,
-            voor zover wettelijk toegestaan, geen aansprakelijkheid voor fouten, onjuistheden of schade door het gebruik ervan.
-          </p>
-          <p>
-            Raadpleeg en controleer altijd de <a className={linkClass} href={SOURCE} target="_blank" rel="noopener noreferrer">officiële bronnen van FOD Economie</a>,
-            de oorspronkelijke publicaties en de toepasselijke contractbepalingen. Deze app vervangt geen officiële berekening,
-            professioneel advies of juridisch advies.
-          </p>
-        </aside>
-        <p className="text-sm text-muted-foreground">
-          Alleen voor {REGIME}. Kies de aanvangsdatum, herzieningsdatum en aandelen zoals bepaald in uw contract.
-          S/s omvat lonen, sociale lasten en verzekeringen.
-          {" De materiaalsamenstelling is hier niet aanpasbaar."}
-          {" "}<a className={linkClass} href={SOURCE} target="_blank" rel="noopener noreferrer">Meer informatie bij FOD Economie</a>.
-        </p>
+        </details>
         {loading ? <p role="status">S/s-waarden laden...</p> : error ? (
           <p role="alert" className="text-sm text-destructive">S/s-waarden konden niet worden geladen: {error}</p>
         ) : (
           <>
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="space-y-2">
+            <div className="grid gap-3 md:grid-cols-3">
+              <div className="space-y-1">
                 <Label htmlFor={inputId("employerSize")}>Aantal werknemers (werklieden)</Label>
                 <select id={inputId("employerSize")} className={selectClass} value={size} onChange={event => setSize(event.target.value)}>
                   {SIZES.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
                 </select>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-1">
                 <Label htmlFor={inputId("workCategory")}>Categorie</Label>
                 <select id={inputId("workCategory")} className={selectClass} value={category} onChange={event => setCategory(event.target.value)}>
                   {CATEGORIES.map(option => <option key={option.code} value={option.code}>Categorie {option.code} (RSZ {option.rsz})</option>)}
                 </select>
               </div>
+              <div className="space-y-1">
+                <Label htmlFor={inputId("initialPrice")}>Initiële contractprijs (P₀)</Label>
+                <Input id={inputId("initialPrice")} type="number" min="0" step="0.01" value={price} onChange={event => setPrice(event.target.value)} />
+              </div>
             </div>
-            <details className="rounded-md border p-3 text-sm" open>
+            <details className="rounded-md border px-3 py-2 text-sm">
               <summary className="cursor-pointer font-medium">Toelichting categorieën</summary>
-              <ul className="mt-2 space-y-2">
+              <ul className="mt-2 space-y-1 text-xs">
                 {CATEGORIES.map(option => <li key={option.code}><strong>Categorie {option.code}:</strong> {option.description} [RSZ-kencijfer {option.rsz}].</li>)}
               </ul>
             </details>
-            <div className="space-y-2">
-              <Label htmlFor={inputId("initialPrice")}>Initiële contractprijs (P₀)</Label>
-              <Input id={inputId("initialPrice")} type="number" min="0" step="0.01" value={price} onChange={event => setPrice(event.target.value)} />
-            </div>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-3 md:grid-cols-2">
               {[
-                { id: "initialDate", label: "Aanbestedings- / contractdatum", value: initialDate, setValue: setInitialDate },
-                { id: "revisionDate", label: "Herzieningsdatum", value: revisionDate, setValue: setRevisionDate },
+                { id: "initialDate", label: "Aanbestedings- / contractdatum", value: initialDate, setValue: setInitialDate, name: "Loonwaarde bij aanvang (S)", row: S, initial: true },
+                { id: "revisionDate", label: "Herzieningsdatum", value: revisionDate, setValue: setRevisionDate, name: "Loonwaarde bij herziening (s)", row: s, initial: false },
               ].map(field => (
-                <CalculatorDateInput key={field.id} label={field.label} value={field.value} onChange={field.setValue} />
-              ))}
-              {[
-                { label: "Loonwaarde bij aanvang (S)", row: S, initial: true, date: initialDate },
-                { label: "Loonwaarde bij herziening (s)", row: s, initial: false, date: revisionDate },
-              ].map(field => (
-                <div key={field.label} className="space-y-2 rounded-md border p-3">
-                  <p className="text-sm font-medium">{field.label}</p>
-                  <p>{field.row ? field.row.value.toLocaleString("nl-BE", { minimumFractionDigits: 3 }) : field.date ? "Geen geldige waarde beschikbaar" : "Kies een datum"}</p>
-                  <LaborSource row={field.row} initial={field.initial} />
+                <div key={field.id} className="space-y-2">
+                  <CalculatorDateInput label={field.label} value={field.value} onChange={field.setValue} minDate={earliestDate} />
+                  <div className="rounded-md border px-3 py-2">
+                    <p className="text-sm"><span className="font-medium">{field.name}:</span>{" "}
+                      {field.row ? field.row.value.toLocaleString("nl-BE", { minimumFractionDigits: 3 }) : field.value ? "geen geldige waarde beschikbaar" : "kies een datum"}</p>
+                    <LaborSource row={field.row} initial={field.initial} />
+                  </div>
                 </div>
               ))}
             </div>
-            <p className="text-xs text-muted-foreground">
-              S/s: {laborRows.length ? `${dateLabel(laborRows[0].effective_date)} – ${dateLabel(laborRows[laborRows.length - 1].effective_date)}` : "geen waarden beschikbaar"}.
-              {" "}S gebruikt de afzonderlijke ingangsdatum voor aanbestedingen; we trekken niet nogmaals tien dagen af.
-              {size !== "<10 werklieden" && " Vóór 2011 gebruikt de bron één gezamenlijke klasse voor werkgevers met 10 of meer werklieden."}
-            </p>
             <div className="grid gap-4 md:grid-cols-3">
               {[
                 { id: "laborShare", label: "Aandeel lonen (%)", value: laborShare, setValue: setLaborShare },
                 { id: "materialShare", label: "Aandeel materialen (%)", value: materialShare, setValue: setMaterialShare },
               ].map(field => (
-                <div key={field.id} className="space-y-2">
+                <div key={field.id} className="space-y-1">
                   <Label htmlFor={inputId(field.id)}>{field.label}</Label>
                   <Input id={inputId(field.id)} type="number" min="0" max="100" step="0.01" value={field.value} onChange={event => field.setValue(event.target.value)} />
                 </div>
               ))}
-              <div className="space-y-2">
-                <Label htmlFor={inputId("fixedShare")}>Vast deel (%) — automatisch</Label>
+              <div className="space-y-1">
+                <Label htmlFor={inputId("fixedShare")}>Vast deel (%)</Label>
                 <Input id={inputId("fixedShare")} readOnly value={Number.isFinite(fixedShare) ? pct(100 * fixedShare) : ""} />
               </div>
             </div>
-            <p className="text-sm">
-              Materiaalreferenties: {initialMonth ? monthLabel(initialMonth) : "kies een contractdatum"} → {revisionMonth ? monthLabel(revisionMonth) : "kies een herzieningsdatum"}.
-            </p>
-            <section role="status" aria-label="Resultaat prijsherziening" className="rounded-lg border bg-muted p-4 space-y-2">
+            <section role="status" aria-label="Resultaat prijsherziening" className="rounded-lg border bg-muted px-4 py-3 space-y-1">
               <h3 className="font-semibold">Resultaat prijsherziening</h3>
               {result ? <>
                 <p className="flex justify-between items-center gap-2"><strong>Herziene prijs (P):</strong>
@@ -223,12 +203,16 @@ function PriceRevisionForm({ monthlyData }: { monthlyData: MaterialIndex[] }) {
                 <p className="text-sm font-medium">Nog geen resultaat beschikbaar</p>
                 <p className="text-sm">{validation}</p>
               </>}
-              <p className="text-xs text-muted-foreground">Het resultaat wordt automatisch bijgewerkt zodra beide datums en alle invoer geldig zijn.</p>
             </section>
             <details className="rounded-md border p-3">
               <summary className="cursor-pointer text-sm font-medium">Berekening en bronnen</summary>
               <div className="mt-3 space-y-3 text-sm">
-                <p>Materiaalreferenties gebruiken de voorafgaande maand. Geen interpolatie of vervanging door oudere maanden.</p>
+                <p>Materiaalreferenties gebruiken de voorafgaande maand ({initialMonth ? monthLabel(initialMonth) : "kies een contractdatum"} → {revisionMonth ? monthLabel(revisionMonth) : "kies een herzieningsdatum"}). Geen interpolatie of vervanging door oudere maanden.</p>
+                <p className="text-xs text-muted-foreground">
+                  S/s: {laborRows.length ? `${dateLabel(laborRows[0].effective_date)} – ${dateLabel(laborRows[laborRows.length - 1].effective_date)}` : "geen waarden beschikbaar"}.
+                  S gebruikt de afzonderlijke ingangsdatum voor aanbestedingen; er worden niet nogmaals tien dagen afgetrokken.
+                  Vóór 2011 gebruikt de bron één gezamenlijke klasse voor werkgevers met 10 of meer werklieden.
+                </p>
                 <p>S = {S?.value.toLocaleString("nl-BE", { minimumFractionDigits: 3 }) ?? "niet beschikbaar"}; s = {s?.value.toLocaleString("nl-BE", { minimumFractionDigits: 3 }) ?? "niet beschikbaar"}. {a === 0 && "Lonen tellen niet mee (0%)."}</p>
                 <LaborSource row={S} initial /><LaborSource row={s} initial={false} />
                 {selectedMaterials.map(row => (
@@ -267,11 +251,9 @@ function PriceRevisionForm({ monthlyData }: { monthlyData: MaterialIndex[] }) {
             </details>
           </>
         )}
-        <div className="rounded-lg border bg-muted p-4 text-sm space-y-2">
-          <p className="font-medium">Formule</p>
-          <p className="font-mono text-xs">P = P₀ × (a × s/S + b × i/I + c)</p>
-          <p className="text-xs text-muted-foreground">a = loonaandeel; b = materiaalaandeel; i/I = verhouding van de standaardindex I-2021; c = 1 − a − b. Neem de aandelen, reeksen en toepassingsregels uit uw contract over. Dit is een rekenhulpmiddel, geen juridisch advies.</p>
-        </div>
+        <p className="text-xs text-muted-foreground">
+          <span className="font-mono">P = P₀ × (a × s/S + b × i/I + c)</span>, met a = loonaandeel, b = materiaalaandeel, i/I = verhouding van index I-2021 en c = 1 − a − b.
+        </p>
       </CardContent>
     </Card>
   )

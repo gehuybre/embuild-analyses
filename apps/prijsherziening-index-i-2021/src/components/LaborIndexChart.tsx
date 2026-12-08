@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts"
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@embuild/shared/components/ui/card"
+import { Card, CardHeader, CardTitle, CardContent } from "@embuild/shared/components/ui/card"
 import { ExportButtons } from "@embuild/shared/components/shared/ExportButtons"
 import { useJsonBundle } from "@embuild/shared/lib/use-json-bundle"
 import { getLocalPublicPath } from "@embuild/shared/lib/path-utils"
@@ -12,6 +12,9 @@ import { LABOR_CATEGORIES, LABOR_SIZES, buildLaborChart, type LaborIndex } from 
 function dateLabel(value: string | number): string {
   return new Date(typeof value === "number" ? value : `${value}T12:00:00`).toLocaleDateString("nl-BE")
 }
+
+const chipClass = (active: boolean) =>
+  `cursor-pointer rounded-full border px-3 py-1 text-sm transition-colors focus-within:ring-2 focus-within:ring-ring ${active ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:bg-muted"}`
 
 export type LaborChartParams = { sizes?: string[]; categories?: string[] }
 
@@ -35,7 +38,7 @@ export function LaborIndexChart({ initial }: { initial?: LaborChartParams }) {
 
   return (
     <Card>
-      <CardHeader>
+      <CardHeader className="pb-2">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <CardTitle><h2 className="text-2xl font-bold">Evolutie S-waarden</h2></CardTitle>
           <ExportButtons
@@ -50,25 +53,26 @@ export function LaborIndexChart({ initial }: { initial?: LaborChartParams }) {
             dataSourceUrl="https://economie.fgov.be/nl/themas/ondernemingen/specifieke-sectoren/bouw/prijsherzieningsindexen"
           />
         </div>
-        <CardDescription>Lonen, sociale lasten en verzekeringen volgens FOD Economie. Selecteer meerdere werkgeversgroottes en categorieën om reeksen te vergelijken.</CardDescription>
       </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="grid gap-4 md:grid-cols-2">
-          <fieldset className="space-y-2 rounded-md border p-3">
-            <legend className="px-1 text-sm font-medium">Aantal werknemers (werklieden)</legend>
+      <CardContent className="space-y-3 pb-4">
+        <div className="space-y-2">
+          <fieldset className="flex flex-wrap items-center gap-2">
+            <legend className="sr-only">Aantal werknemers (werklieden)</legend>
+            <span className="w-full text-xs font-medium text-muted-foreground sm:w-auto sm:min-w-52" aria-hidden="true">Aantal werknemers (werklieden)</span>
             {LABOR_SIZES.map(size => (
-              <label key={size.value} className="flex min-h-8 cursor-pointer items-center gap-2 text-sm">
-                <input type="checkbox" checked={sizes.includes(size.value)} onChange={() => setSizes(values => toggle(values, size.value))} />
-                {size.label}
+              <label key={size.value} className={chipClass(sizes.includes(size.value))}>
+                <input type="checkbox" className="sr-only" checked={sizes.includes(size.value)} onChange={() => setSizes(values => toggle(values, size.value))} />
+                {size.label.replace(" werknemers", "")}
               </label>
             ))}
           </fieldset>
-          <fieldset className="space-y-2 rounded-md border p-3">
-            <legend className="px-1 text-sm font-medium">Categorie</legend>
+          <fieldset className="flex flex-wrap items-center gap-2">
+            <legend className="sr-only">Categorie</legend>
+            <span className="w-full text-xs font-medium text-muted-foreground sm:w-auto sm:min-w-52" aria-hidden="true">Categorie</span>
             {LABOR_CATEGORIES.map(category => (
-              <label key={category.code} className="flex min-h-8 cursor-pointer items-center gap-2 text-sm" title={category.description}>
-                <input type="checkbox" checked={categories.includes(category.code)} onChange={() => setCategories(values => toggle(values, category.code))} />
-                Categorie {category.code} (RSZ {category.rsz})
+              <label key={category.code} className={chipClass(categories.includes(category.code))} title={category.description}>
+                <input type="checkbox" className="sr-only" checked={categories.includes(category.code)} onChange={() => setCategories(values => toggle(values, category.code))} />
+                {category.code} (RSZ {category.rsz})
               </label>
             ))}
           </fieldset>
@@ -80,8 +84,7 @@ export function LaborIndexChart({ initial }: { initial?: LaborChartParams }) {
         ) : points.length === 0 ? (
           <p role="status">Geen S-waarden beschikbaar voor deze selectie.</p>
         ) : <>
-          <p className="text-sm" role="status">{series.length} {series.length === 1 ? "reeks" : "reeksen"} geselecteerd. S-waarde in euro, geen index met basis 100.</p>
-          <div className="h-[440px] min-w-0" role="img" aria-label={`Evolutie S-waarden: ${series.map(item => item.label).join("; ")}`}>
+          <div className="h-[380px] min-w-0" role="img" aria-label={`Evolutie S-waarden: ${series.map(item => item.label).join("; ")}`}>
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={points} margin={CHART_THEME.margin}>
                 <CartesianGrid strokeDasharray="3 3" stroke={CHART_THEME.gridStroke} vertical={false} />
@@ -121,11 +124,6 @@ export function LaborIndexChart({ initial }: { initial?: LaborChartParams }) {
             </div>
           </details>
         </>}
-        <p className="text-xs text-muted-foreground">
-          Grote S volgt de gepubliceerde ingangsdatum voor aanbestedingen (offerten vanaf 11/06/2007).
-          De lijn verandert alleen bij een nieuwe geldige waarde; ontbrekende periodes worden niet opgevuld.
-          Vóór 2011 gebruikt de bron één gezamenlijke klasse voor werkgevers met 10 of meer werklieden.
-        </p>
       </CardContent>
     </Card>
   )

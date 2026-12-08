@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
+import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@embuild/shared/components/ui/card"
 import { ExportButtons } from "@embuild/shared/components/shared/ExportButtons"
 import { CHART_SERIES_COLORS, CHART_THEME } from "@embuild/shared/lib/chart-theme"
@@ -105,6 +105,40 @@ export function InflationComparisonSection({
     }
     return out
   }, [materials, laborRows, startOptions, start, laborShare, materialShare, cpi])
+
+  // Per calendar year: a contract starting in January, revised 12 months later (or at the latest available month).
+  // Independent of the chosen start month, so the yearly comparison is not driven by the entry point.
+  const yearly = React.useMemo(() => {
+    if (!materials || !laborRows.length || !startOptions.length) return []
+    const lastPeriod = startOptions.at(-1)!
+    const out: Array<{ year: string; revision: number; inflation: number; gap: number; end: string; partial: boolean; forecast: boolean }> = []
+    for (let year = 2021; year <= Number(lastPeriod.slice(0, 4)); year++) {
+      const from = `${year}-01`
+      if (!startOptions.includes(from)) continue
+      const wanted = `${year + 1}-01`
+      const to = startOptions.includes(wanted) ? wanted : lastPeriod
+      if (to <= from) continue
+      const initialMonth = previousMaterialMonth(`${from}-01`)
+      const endMonth = previousMaterialMonth(`${to}-01`)
+      const S = findLaborIndex(laborRows, `${from}-01`, true)
+      const s = findLaborIndex(laborRows, `${to}-01`, false)
+      const I0 = materials.observations.find(item => item.date === initialMonth)
+      const I = materials.observations.find(item => item.date === endMonth)
+      const cpi0 = cpi.get(initialMonth.slice(0, 7))
+      const price = cpi.get(endMonth.slice(0, 7))
+      if (!S || !s || !I0 || !I || !cpi0 || !price) continue
+      const result = calculateRevision({
+        price: 100, laborShare: laborShare / 100, materialShare: materialShare / 100,
+        initialLabor: S.value, revisionLabor: s.value,
+        materials: [{ id: materials.id, label: materials.label, weight: 1, initial: I0.value, revision: I.value }],
+      })
+      if (!result.ok) continue
+      const revision = 100 * result.factor - 100
+      const inflation = 100 * price.value / cpi0.value - 100
+      out.push({ year: String(year), revision, inflation, gap: revision - inflation, end: to, partial: to !== wanted, forecast: price.forecast })
+    }
+    return out
+  }, [materials, laborRows, startOptions, laborShare, materialShare, cpi])
 
   const latest = rows.at(-1)
   const invalidShares = laborShare + materialShare > 100
@@ -248,6 +282,51 @@ export function InflationComparisonSection({
                   ))}</tbody>
                 </table>
               </div>
+            )}
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle>Prijsherziening en inflatie per jaar</CardTitle>
+            <CardDescription>
+              Voor elk jaar een contract dat start in januari, herzien na 12 maanden (procentuele stijging). Dit is onafhankelijk van de gekozen startmaand hierboven.
+              {yearly.some(row => row.partial) ? ` Het laatste jaar loopt tot ${monthLabel(yearly.at(-1)!.end)}.` : ""}
+              {yearly.some(row => row.forecast) ? " Inflatie die op prognose steunt is gemarkeerd met *." : ""}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            {view === "chart" ? (
+              <div className="h-[360px]" role="img" aria-label="Staafgrafiek prijsherziening en inflatie per jaar">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={yearly.map(row => ({ ...row, label: `${row.year}${row.partial ? ` (tot ${monthLabel(row.end)})` : ""}${row.forecast ? "*" : ""}` }))} margin={CHART_THEME.margin}>
+                    <CartesianGrid strokeDasharray="3 3" stroke={CHART_THEME.gridStroke} vertical={false} />
+                    <XAxis dataKey="label" fontSize={CHART_THEME.fontSize} tickLine={false} axisLine={false} />
+                    <YAxis tickFormatter={value => `${fmt(Number(value), 0)}%`} width={50}
+                      fontSize={CHART_THEME.fontSize} tickLine={false} axisLine={false} />
+                    <Tooltip contentStyle={CHART_THEME.tooltip} formatter={(value) => `${fmt(Number(value), 2)}%`} />
+                    <Legend iconType="circle" />
+                    <Bar dataKey="revision" name="Prijsherziening (calculator)" fill={CHART_SERIES_COLORS[0]} radius={[3, 3, 0, 0]} />
+                    <Bar dataKey="inflation" name="Inflatie (consumptieprijsindex)" fill={CHART_SERIES_COLORS[1]} radius={[3, 3, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            ) : (
+              <table className="w-full text-sm">
+                <thead><tr className="border-b">
+                  <th className="p-2 text-left">Jaar</th>
+                  <th className="p-2 text-right">Prijsherziening (%)</th>
+                  <th className="p-2 text-right">Inflatie (%)</th>
+                  <th className="p-2 text-right">Verschil (pp)</th>
+                </tr></thead>
+                <tbody>{yearly.map(row => (
+                  <tr key={row.year} className="border-b">
+                    <td className="p-2">{row.year}{row.partial ? ` (tot ${monthLabel(row.end)})` : ""}{row.forecast ? "*" : ""}</td>
+                    <td className="p-2 text-right">{signed(row.revision, 2)}</td>
+                    <td className="p-2 text-right">{signed(row.inflation, 2)}</td>
+                    <td className="p-2 text-right">{signed(row.gap, 2)}</td>
+                  </tr>
+                ))}</tbody>
+              </table>
             )}
           </CardContent>
         </Card>
