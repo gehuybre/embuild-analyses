@@ -228,6 +228,10 @@ def _normalize_code(value) -> str | None:
     return s or None
 
 
+_NL_MONTHS = {m: i + 1 for i, m in enumerate(["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"])}
+_NL_MONTHS.update({"mar": 3, "may": 5, "oct": 10})
+
+
 def _normalize_month_column(value) -> pd.Timestamp | None:
     if value is None or pd.isna(value):
         return None
@@ -236,6 +240,10 @@ def _normalize_month_column(value) -> pd.Timestamp | None:
         ts = pd.Timestamp(value)
     elif isinstance(value, str):
         s = value.strip()
+        # Text headers such as "dec-20" (Dutch month abbreviation + 2-digit year) must not be read as day-of-month.
+        short = re.fullmatch(r"([A-Za-z]{3})-(\d{2})", s)
+        if short and short.group(1).lower() in _NL_MONTHS:
+            return pd.Timestamp(year=2000 + int(short.group(2)), month=_NL_MONTHS[short.group(1).lower()], day=1)
         ts = pd.to_datetime(s, errors="coerce", dayfirst=True)
         if pd.isna(ts):
             ts = pd.to_datetime(s, errors="coerce", format="%b-%y")

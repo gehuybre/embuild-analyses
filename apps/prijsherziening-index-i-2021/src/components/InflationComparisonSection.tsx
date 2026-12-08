@@ -30,7 +30,7 @@ export type InflationComparisonParams = {
 }
 
 const MONTHS = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
-const DEFAULT_START = "2022-01"
+const DEFAULT_START = "2021-01"
 const selectClass = "h-9 rounded-md border bg-background px-3 text-sm"
 
 function monthLabel(period: string): string {
