@@ -434,6 +434,24 @@ export const EMBED_CONFIGS: AnalysisEmbedConfig[] = [
         component: "NbbRenteEmbed",
         height: 760,
       },
+      "inflatie-cpi-per-prognose": {
+        type: "custom",
+        title: "Consumptieprijsindex per prognose",
+        component: "NbbRenteEmbed",
+        height: 560,
+      },
+      "inflatie-reele-koopkracht": {
+        type: "custom",
+        title: "Reële koopkracht van 1 miljoen euro uit januari 2026",
+        component: "NbbRenteEmbed",
+        height: 600,
+      },
+      "inflatie-reele-waarde-dec-2027": {
+        type: "custom",
+        title: "Reële waarde van 1 miljoen euro in december 2027, per prognosedatum",
+        component: "NbbRenteEmbed",
+        height: 560,
+      },
     },
   },
   {

@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo } from "react"
+import { useMemo, type ReactNode } from "react"
 import { format, parseISO } from "date-fns"
 import { nl } from "date-fns/locale"
 import {
@@ -14,6 +14,7 @@ import {
 } from "recharts"
 import { Card, CardContent, CardHeader, CardTitle } from "@embuild/shared/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@embuild/shared/components/ui/table"
+import { ExportButtons } from "@embuild/shared/components/shared/ExportButtons"
 import { TimeSeriesSection } from "@embuild/shared/components/shared/TimeSeriesSection"
 import { CHART_THEME } from "@embuild/shared/lib/chart-theme"
 import { createYAxisLabel } from "@embuild/shared/lib/number-formatters"
@@ -95,6 +96,14 @@ function forecastStrokeWidth(index: number, total: number) {
   return Number((1.5 + 1.5 * t).toFixed(2))
 }
 
+export type InflationChartId = "cpi-per-prognose" | "reele-koopkracht" | "reele-waarde-dec-2027"
+
+export const INFLATION_CHART_SECTIONS: Record<InflationChartId, string> = {
+  "cpi-per-prognose": "inflatie-cpi-per-prognose",
+  "reele-koopkracht": "inflatie-reele-koopkracht",
+  "reele-waarde-dec-2027": "inflatie-reele-waarde-dec-2027",
+}
+
 function ForecastLegend({
   forecasts,
 }: {
@@ -149,6 +158,7 @@ export function NbbInflatieSection({
   sectionId,
   title,
   defaultView = "chart",
+  chart = null,
 }: {
   forecasts: InflationForecast[]
   metadata: InflationForecastMetadata
@@ -156,6 +166,7 @@ export function NbbInflatieSection({
   sectionId: string
   title: string
   defaultView?: "chart" | "table"
+  chart?: InflationChartId | null
 }) {
   const comparisonForecasts = useMemo(() => {
     const allowedMonths = new Set(metadata.comparableForecastMonths)
@@ -319,87 +330,72 @@ export function NbbInflatieSection({
   const comparisonLabelText = useMemo(() => {
     return joinLabels(comparisonForecasts.map((forecast) => forecast.forecastLabel))
   }, [comparisonForecasts])
-  const description =
-    metadata.description ||
-    `Het Federaal Planbureau publiceert elke maand een nieuwe inflatieprognose. Deze vergelijking toont ${
-      comparisonLabelText || metadata.latestForecastLabel
-    } op basis van ${metadata.comparableBaseIndexLabel.toLowerCase()}.${
-      latestForecast ? ` Laatste update: ${formatDate(latestForecast.sourcePublicationDate)}.` : ""
-    }${
-      excludedForecasts.length > 0
-        ? ` Prognoses met een andere indexbasis, zoals ${joinLabels(excludedForecasts.map((forecast) => forecast.forecastLabel))}, worden niet meegetoond.`
-        : ""
-    }`
+  const realExportData = useMemo(() => {
+    return realValueChartData.map((row) => {
+      const exportRow: {
+        label: string
+        value: number
+        periodCells: Array<string | number>
+        [key: string]: string | number | Array<string | number> | null
+      } = { label: row.period, value: 0, periodCells: [formatPeriod(row.period, "MMMM yyyy")] }
+      comparisonForecasts.forEach((forecast) => {
+        const value = row[forecast.forecastLabel]
+        exportRow[forecast.forecastLabel] = typeof value === "number" ? Math.round(value) : null
+      })
+      return exportRow
+    })
+  }, [realValueChartData, comparisonForecasts])
 
-  return (
-    <TimeSeriesSection
-      title={title}
-      slug={slug}
-      sectionId={sectionId}
-      dataSource={`${metadata.sourceProvider} - ${metadata.sourceTitle}`}
-      dataSourceUrl={metadata.sourceUrl}
-      defaultView={defaultView}
-      headerContent={
-        <div className="space-y-4">
-          <p className="text-sm text-muted-foreground">{description}</p>
+  const endExportData = useMemo(() => {
+    return endValueData.map((row) => ({
+      label: row.label,
+      value: Math.round(row.value),
+      periodCells: [row.label, row.publicationDate],
+    }))
+  }, [endValueData])
 
-          {metadata.sourcePage ? (
-            <div className="rounded-md border bg-muted/20 p-4">
-              <div className="grid gap-4 lg:grid-cols-2">
-                <SourcePageSummary title="Spilindex" items={metadata.sourcePage.pivotalIndex} />
-                {metadata.sourcePage.nextUpdate ? (
-                  <div className="space-y-2">
-                    <h3 className="text-sm font-semibold">Volgende update</h3>
-                    <p className="text-sm text-muted-foreground">{metadata.sourcePage.nextUpdate}</p>
-                  </div>
-                ) : null}
-              </div>
-            </div>
-          ) : null}
+  const chartButtons = (id: InflationChartId) => {
+    const config = {
+      "cpi-per-prognose": {
+        data: exportData,
+        title: "Consumptieprijsindex per prognose",
+        periodHeaders: ["Periode"],
+        valueLabel: metadata.comparableBaseIndexLabel,
+      },
+      "reele-koopkracht": {
+        data: realExportData,
+        title: "Reële koopkracht van 1 miljoen euro uit januari 2026",
+        periodHeaders: ["Periode"],
+        valueLabel: "Reële waarde (€)",
+      },
+      "reele-waarde-dec-2027": {
+        data: endExportData,
+        title: "Reële waarde van 1 miljoen euro in december 2027, per prognosedatum",
+        periodHeaders: ["Prognose", "Publicatiedatum"],
+        valueLabel: "Reële waarde dec. 2027 (€)",
+      },
+    }[id]
+    return (
+      <ExportButtons
+        data={config.data}
+        title={config.title}
+        slug={slug}
+        sectionId={INFLATION_CHART_SECTIONS[id]}
+        viewType="chart"
+        periodHeaders={config.periodHeaders}
+        valueLabel={config.valueLabel}
+        dataSource={`${metadata.sourceProvider} - ${metadata.sourceTitle}`}
+        dataSourceUrl={metadata.sourceUrl}
+      />
+    )
+  }
 
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-            <Card>
-              <CardContent className="pt-4">
-                <div className="text-sm text-muted-foreground">Laatste prognose</div>
-                <div className="text-2xl font-bold">{metadata.latestForecastLabel}</div>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="pt-4">
-                <div className="text-sm text-muted-foreground">Inflatie 2026</div>
-                <div className="text-2xl font-bold">{formatGrowthRate(latestAnnualFigures.rate2026)}</div>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="pt-4">
-                <div className="text-sm text-muted-foreground">Inflatie 2027</div>
-                <div className="text-2xl font-bold">{formatGrowthRate(latestAnnualFigures.rate2027)}</div>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="pt-4">
-                <div className="text-sm text-muted-foreground">Vergelijkte prognoses</div>
-                <div className="text-2xl font-bold">{metadata.comparableForecastCount}</div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      }
-      views={[
-        {
-          value: "chart",
-          label: "Grafiek",
-          exportData,
-          exportMeta: {
-            viewType: "chart",
-            periodHeaders: ["Periode"],
-            valueLabel: metadata.comparableBaseIndexLabel,
-          },
-          content: (
-            <div className="space-y-6">
+  const chartCards: Record<InflationChartId, ReactNode> = {
+    "cpi-per-prognose": (
               <Card>
-                <CardHeader>
+                <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3 space-y-0">
                   <CardTitle>Consumptieprijsindex per prognose</CardTitle>
+                  {chartButtons("cpi-per-prognose")}
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-1">
@@ -455,10 +451,12 @@ export function NbbInflatieSection({
                   </div>
                 </CardContent>
               </Card>
-
+    ),
+    "reele-koopkracht": (
               <Card>
-                <CardHeader>
+                <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3 space-y-0">
                   <CardTitle>Reële koopkracht van 1 miljoen euro uit januari 2026</CardTitle>
+                  {chartButtons("reele-koopkracht")}
                 </CardHeader>
                 <CardContent>
                   <p className="mb-4 text-sm text-muted-foreground">
@@ -534,10 +532,12 @@ export function NbbInflatieSection({
                   </div>
                 </CardContent>
               </Card>
-
+    ),
+    "reele-waarde-dec-2027": (
               <Card>
-                <CardHeader>
+                <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3 space-y-0">
                   <CardTitle>Reële waarde van 1 miljoen euro in december 2027, per prognosedatum</CardTitle>
+                  {chartButtons("reele-waarde-dec-2027")}
                 </CardHeader>
                 <CardContent>
                   <p className="mb-4 text-sm text-muted-foreground">
@@ -589,6 +589,89 @@ export function NbbInflatieSection({
                   </div>
                 </CardContent>
               </Card>
+
+    ),
+  }
+
+  if (chart) {
+    return <div className="space-y-6">{chartCards[chart]}</div>
+  }
+
+  const description =
+    metadata.description ||
+    `Het Federaal Planbureau publiceert elke maand een nieuwe inflatieprognose. Deze vergelijking toont ${
+      comparisonLabelText || metadata.latestForecastLabel
+    } op basis van ${metadata.comparableBaseIndexLabel.toLowerCase()}.${
+      latestForecast ? ` Laatste update: ${formatDate(latestForecast.sourcePublicationDate)}.` : ""
+    }${
+      excludedForecasts.length > 0
+        ? ` Prognoses met een andere indexbasis, zoals ${joinLabels(excludedForecasts.map((forecast) => forecast.forecastLabel))}, worden niet meegetoond.`
+        : ""
+    }`
+
+  return (
+    <TimeSeriesSection
+      title={title}
+      slug={slug}
+      sectionId={sectionId}
+      dataSource={`${metadata.sourceProvider} - ${metadata.sourceTitle}`}
+      dataSourceUrl={metadata.sourceUrl}
+      defaultView={defaultView}
+      headerContent={
+        <div className="space-y-4">
+          <p className="text-sm text-muted-foreground">{description}</p>
+
+          {metadata.sourcePage ? (
+            <div className="rounded-md border bg-muted/20 p-4">
+              <div className="grid gap-4 lg:grid-cols-2">
+                <SourcePageSummary title="Spilindex" items={metadata.sourcePage.pivotalIndex} />
+                {metadata.sourcePage.nextUpdate ? (
+                  <div className="space-y-2">
+                    <h3 className="text-sm font-semibold">Volgende update</h3>
+                    <p className="text-sm text-muted-foreground">{metadata.sourcePage.nextUpdate}</p>
+                  </div>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
+
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            <Card>
+              <CardContent className="pt-4">
+                <div className="text-sm text-muted-foreground">Laatste prognose</div>
+                <div className="text-2xl font-bold">{metadata.latestForecastLabel}</div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-4">
+                <div className="text-sm text-muted-foreground">Inflatie 2026</div>
+                <div className="text-2xl font-bold">{formatGrowthRate(latestAnnualFigures.rate2026)}</div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-4">
+                <div className="text-sm text-muted-foreground">Inflatie 2027</div>
+                <div className="text-2xl font-bold">{formatGrowthRate(latestAnnualFigures.rate2027)}</div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="pt-4">
+                <div className="text-sm text-muted-foreground">Vergelijkte prognoses</div>
+                <div className="text-2xl font-bold">{metadata.comparableForecastCount}</div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      }
+      views={[
+        {
+          value: "chart",
+          label: "Grafiek",
+          content: (
+            <div className="space-y-6">
+              {chartCards["cpi-per-prognose"]}
+              {chartCards["reele-koopkracht"]}
+              {chartCards["reele-waarde-dec-2027"]}
             </div>
           ),
         },

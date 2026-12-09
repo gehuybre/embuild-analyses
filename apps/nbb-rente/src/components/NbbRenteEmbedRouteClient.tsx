@@ -5,7 +5,14 @@ import { useSearchParams } from "next/navigation"
 import { NbbRenteEmbed } from "@/components/NbbRenteEmbed"
 
 const SLUG = "nbb-rente"
-const SECTIONS = ["hypothecaire-rente", "inflatieprognoses", "reele-waarde"] as const
+const SECTIONS = [
+  "hypothecaire-rente",
+  "inflatieprognoses",
+  "reele-waarde",
+  "inflatie-cpi-per-prognose",
+  "inflatie-reele-koopkracht",
+  "inflatie-reele-waarde-dec-2027",
+] as const
 
 type Section = (typeof SECTIONS)[number]
 

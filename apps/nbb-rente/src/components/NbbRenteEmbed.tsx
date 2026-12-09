@@ -1,7 +1,7 @@
 "use client"
 
 import { useJsonBundle } from "@embuild/shared/lib/use-json-bundle"
-import { NbbInflatieSection } from "./NbbInflatieSection"
+import { NbbInflatieSection, type InflationChartId } from "./NbbInflatieSection"
 import { NbbReeleWaardeSection } from "./NbbReeleWaardeSection"
 import { NbbRenteSection } from "./NbbRenteSection"
 import type {
@@ -13,9 +13,21 @@ import type {
 } from "./types"
 
 interface NbbRenteEmbedProps {
-  section: "hypothecaire-rente" | "inflatieprognoses" | "reele-waarde"
+  section:
+    | "hypothecaire-rente"
+    | "inflatieprognoses"
+    | "reele-waarde"
+    | "inflatie-cpi-per-prognose"
+    | "inflatie-reele-koopkracht"
+    | "inflatie-reele-waarde-dec-2027"
   viewType?: "chart" | "table"
   startYear?: number | null
+}
+
+const INFLATION_CHART_BY_SECTION: Record<string, InflationChartId> = {
+  "inflatie-cpi-per-prognose": "cpi-per-prognose",
+  "inflatie-reele-koopkracht": "reele-koopkracht",
+  "inflatie-reele-waarde-dec-2027": "reele-waarde-dec-2027",
 }
 
 const DATA_PATHS = {
@@ -61,6 +73,15 @@ export function NbbRenteEmbed({
           title="Reële waarde van 1 miljoen euro sinds een gekozen startjaar"
           initialStartYear={startYear}
           defaultView={viewType}
+        />
+      ) : section in INFLATION_CHART_BY_SECTION ? (
+        <NbbInflatieSection
+          forecasts={bundle.inflationForecasts}
+          metadata={bundle.inflationMetadata}
+          slug="nbb-rente"
+          sectionId={section}
+          title="Inflatieprognoses van het Federaal Planbureau"
+          chart={INFLATION_CHART_BY_SECTION[section as keyof typeof INFLATION_CHART_BY_SECTION]}
         />
       ) : section === "inflatieprognoses" ? (
         <NbbInflatieSection
