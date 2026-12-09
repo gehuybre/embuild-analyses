@@ -15,7 +15,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@embuild/shared/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@embuild/shared/components/ui/table"
 import { TimeSeriesSection } from "@embuild/shared/components/shared/TimeSeriesSection"
-import { CHART_SERIES_COLORS, CHART_THEME } from "@embuild/shared/lib/chart-theme"
+import { CHART_THEME } from "@embuild/shared/lib/chart-theme"
 import { createYAxisLabel } from "@embuild/shared/lib/number-formatters"
 import type { InflationForecast, InflationForecastMetadata } from "./types"
 
@@ -81,6 +81,20 @@ function joinLabels(labels: string[]) {
   return `${labels.slice(0, -1).join(", ")} en ${labels[labels.length - 1]}`
 }
 
+// Chronologie: oudste prognose = licht en dun, nieuwste = donker en dik (sequentieel teal-blauw).
+function forecastColor(index: number, total: number) {
+  const t = total <= 1 ? 1 : index / (total - 1)
+  const hue = 195 + (215 - 195) * t
+  const saturation = 55 + 15 * t
+  const lightness = 72 - 50 * t
+  return `hsl(${hue.toFixed(0)} ${saturation.toFixed(0)}% ${lightness.toFixed(0)}%)`
+}
+
+function forecastStrokeWidth(index: number, total: number) {
+  const t = total <= 1 ? 1 : index / (total - 1)
+  return Number((1.5 + 1.5 * t).toFixed(2))
+}
+
 function ForecastLegend({
   forecasts,
 }: {
@@ -92,8 +106,11 @@ function ForecastLegend({
         <div key={forecast.forecastMonth} className="flex items-center gap-2">
           <span
             aria-hidden="true"
-            className="inline-block h-2.5 w-2.5 rounded-full"
-            style={{ backgroundColor: CHART_SERIES_COLORS[index % CHART_SERIES_COLORS.length] }}
+            className="inline-block w-5 rounded-full"
+            style={{
+              backgroundColor: forecastColor(index, forecasts.length),
+              height: `${forecastStrokeWidth(index, forecasts.length)}px`,
+            }}
           />
           <span>{forecast.forecastLabel}</span>
         </div>
@@ -366,6 +383,7 @@ export function NbbInflatieSection({
                   <div className="space-y-1">
                     <div className="text-sm font-medium ml-16 mb-1">{metadata.comparableBaseIndexLabel}</div>
                     <ForecastLegend forecasts={comparisonForecasts} />
+                    <p className="mb-2 text-xs text-muted-foreground">Van licht en dun (oudste prognose) naar donker en dik (meest recente prognose).</p>
                     <div className="h-[360px]">
                       <ResponsiveContainer width="100%" height="100%">
                         <LineChart data={chartData} margin={CHART_THEME.margin}>
@@ -402,8 +420,8 @@ export function NbbInflatieSection({
                               type="monotone"
                               dataKey={forecast.forecastLabel}
                               name={forecast.forecastLabel}
-                              stroke={CHART_SERIES_COLORS[index % CHART_SERIES_COLORS.length]}
-                              strokeWidth={2}
+                              stroke={forecastColor(index, comparisonForecasts.length)}
+                              strokeWidth={forecastStrokeWidth(index, comparisonForecasts.length)}
                               dot={false}
                               activeDot={{ r: 4 }}
                             />
@@ -432,6 +450,7 @@ export function NbbInflatieSection({
                       <span className="font-bold">{realValueYAxis.label.boldText}</span>
                     </div>
                     <ForecastLegend forecasts={comparisonForecasts} />
+                    <p className="mb-2 text-xs text-muted-foreground">Van licht en dun (oudste prognose) naar donker en dik (meest recente prognose).</p>
                     <div className="h-[360px]">
                       <ResponsiveContainer width="100%" height="100%">
                         <LineChart
@@ -479,8 +498,8 @@ export function NbbInflatieSection({
                               type="monotone"
                               dataKey={forecast.forecastLabel}
                               name={forecast.forecastLabel}
-                              stroke={CHART_SERIES_COLORS[index % CHART_SERIES_COLORS.length]}
-                              strokeWidth={2}
+                              stroke={forecastColor(index, comparisonForecasts.length)}
+                              strokeWidth={forecastStrokeWidth(index, comparisonForecasts.length)}
                               dot={false}
                               activeDot={{ r: 4 }}
                             />
