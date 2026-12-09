@@ -250,6 +250,28 @@ export function NbbInflatieSection({
     return [...rows.values()].sort((left, right) => left.sortValue - right.sortValue)
   }, [comparisonForecasts])
 
+  const forecastOrder = useMemo(
+    () => new Map(comparisonForecasts.map((forecast, index) => [forecast.forecastLabel, index])),
+    [comparisonForecasts],
+  )
+  const forecastItemSorter = (item: { name?: unknown }) => forecastOrder.get(String(item.name)) ?? 0
+
+  const TARGET_PERIOD = "2027-12"
+  const endValueData = useMemo(() => {
+    return comparisonForecasts.flatMap((forecast) => {
+      const base = forecast.monthlyPoints.find((point) => point.period === INVESTMENT_START_PERIOD)?.cpiIndex
+      const end = forecast.monthlyPoints.find((point) => point.period === TARGET_PERIOD)?.cpiIndex
+      if (typeof base !== "number" || typeof end !== "number") return []
+      return [
+        {
+          label: forecast.forecastLabel,
+          publicationDate: forecast.sourcePublicationDate,
+          value: (INVESTMENT_AMOUNT * base) / end,
+        },
+      ]
+    })
+  }, [comparisonForecasts])
+
   const realValueYAxis = useMemo(() => {
     return {
       formatter: formatCurrencyAxis,
@@ -406,6 +428,7 @@ export function NbbInflatieSection({
                             axisLine={false}
                           />
                           <Tooltip
+                            itemSorter={forecastItemSorter}
                             contentStyle={CHART_THEME.tooltip}
                             cursor={{ stroke: "var(--muted)", strokeWidth: 1 }}
                             formatter={(value, name) => [formatIndex(Number(value ?? 0)), String(name)]}
@@ -478,6 +501,7 @@ export function NbbInflatieSection({
                             axisLine={false}
                           />
                           <Tooltip
+                            itemSorter={forecastItemSorter}
                             contentStyle={CHART_THEME.tooltip}
                             cursor={{ stroke: "var(--muted)", strokeWidth: 1 }}
                             formatter={(value, name) => {
@@ -507,6 +531,61 @@ export function NbbInflatieSection({
                         </LineChart>
                       </ResponsiveContainer>
                     </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Reële waarde van 1 miljoen euro in december 2027, per prognosedatum</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="mb-4 text-sm text-muted-foreground">
+                    Elk punt toont wat 1 miljoen euro uit januari 2026 in december 2027 nog waard is volgens de
+                    prognose van die maand. Zo zie je hoe de verwachting doorheen de tijd evolueert.
+                  </p>
+                  <div className="h-[320px]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={endValueData} margin={{ ...CHART_THEME.margin, left: 16 }}>
+                        <CartesianGrid strokeDasharray="3 3" stroke={CHART_THEME.gridStroke} vertical={false} />
+                        <XAxis
+                          dataKey="label"
+                          angle={-45}
+                          textAnchor="end"
+                          height={96}
+                          interval={0}
+                          fontSize={CHART_THEME.fontSize}
+                          tickLine={false}
+                          axisLine={false}
+                        />
+                        <YAxis
+                          domain={["auto", "auto"]}
+                          tickFormatter={realValueYAxis.formatter}
+                          width={72}
+                          fontSize={CHART_THEME.fontSize}
+                          tickLine={false}
+                          axisLine={false}
+                        />
+                        <Tooltip
+                          contentStyle={CHART_THEME.tooltip}
+                          cursor={{ stroke: "var(--muted)", strokeWidth: 1 }}
+                          formatter={(value) => [formatCurrency(Number(value ?? 0)), "Reële waarde dec. 2027"]}
+                          labelFormatter={(label, payload) => {
+                            const date = payload?.[0]?.payload?.publicationDate as string | undefined
+                            return date ? `Prognose ${label} (gepubliceerd ${formatDate(date)})` : String(label)
+                          }}
+                        />
+                        <Line
+                          type="monotone"
+                          dataKey="value"
+                          name="Reële waarde dec. 2027"
+                          stroke={forecastColor(comparisonForecasts.length - 1, comparisonForecasts.length)}
+                          strokeWidth={2.5}
+                          dot={{ r: 4 }}
+                          activeDot={{ r: 6 }}
+                        />
+                      </LineChart>
+                    </ResponsiveContainer>
                   </div>
                 </CardContent>
               </Card>
