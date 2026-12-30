@@ -10,8 +10,8 @@ import { useJson } from "@/lib/data"
 import { filterRows } from "@/lib/filters"
 import { fmtDate } from "@/lib/format"
 import { normalizeAgainstData, parseState, toQuery } from "@/lib/url-state"
-import { DEFAULT_STATE } from "@/lib/types"
-import type { AggFile, Gemeente, Horizon, MapData, Meta, State, Tab, Woonmaatschappij } from "@/lib/types"
+import { DEFAULT_STATE, PLAATSINGEN } from "@/lib/types"
+import type { AggFile, Gemeente, Horizon, MapData, Meta, Plaatsing, State, Tab, Woonmaatschappij } from "@/lib/types"
 import { EmbedShare } from "./EmbedShare"
 import { FilterBar } from "./FilterBar"
 import { OverzichtHistogram } from "./OverzichtHistogram"
@@ -62,8 +62,14 @@ export function SociaalWonenDashboard({ section }: { section?: Tab }) {
   const wms = wmsF.data
   const gemeenten = gemF.data
   const state = useMemo(
-    () => (wms && gemeenten ? normalizeAgainstData(raw, wms, gemeenten, meta.data ?? undefined) : raw),
-    [raw, wms, gemeenten, meta.data]
+    () => {
+      if (!wms || !gemeenten) return raw
+      const perHorizon = ktAggregatedF.data && ltAggregatedF.data
+        ? { kt: ktAggregatedF.data.rijen.map((r) => r.plaatsing), lt: ltAggregatedF.data.rijen.map((r) => r.plaatsing) }
+        : undefined
+      return normalizeAgainstData(raw, wms, gemeenten, meta.data ?? undefined, perHorizon)
+    },
+    [raw, wms, gemeenten, meta.data, ktAggregatedF.data, ltAggregatedF.data]
   )
   const set = (patch: Partial<State>) => setRaw((s) => ({ ...s, ...patch }))
 
@@ -89,6 +95,10 @@ export function SociaalWonenDashboard({ section }: { section?: Tab }) {
   const m = meta.data
   const records: Record<Horizon, AggFile> = { kt: ktF.data, lt: ltF.data }
   const data: Record<Horizon, AggFile> = { kt: ktAggregatedF.data, lt: ltAggregatedF.data }
+  const beschikbaar: Record<Horizon, Plaatsing[]> = {
+    kt: PLAATSINGEN.filter((p) => data.kt.rijen.some((r) => r.plaatsing === p)),
+    lt: PLAATSINGEN.filter((p) => data.lt.rijen.some((r) => r.plaatsing === p)),
+  }
   const currentRows = filterRows(data[state.horizon].rijen, state)
   const mapRows = {
     kt: filterRows(records.kt.rijen, state, { ignoreGemeente: true }),
@@ -154,7 +164,7 @@ export function SociaalWonenDashboard({ section }: { section?: Tab }) {
     />
   )
   const planningFilter = showFilters && (
-    <Segmented label="Planning" value={horizon} onChange={(h) => set({ horizon: h })} options={[
+    <Segmented label="Planning" value={horizon} onChange={(h) => set(state.plaatsing && !beschikbaar[h].includes(state.plaatsing) ? { horizon: h, plaatsing: "" } : { horizon: h })} options={[
       { v: "kt", l: "Korte termijn" },
       { v: "lt", l: "Meerjarenplanning" },
     ]} />
@@ -162,7 +172,7 @@ export function SociaalWonenDashboard({ section }: { section?: Tab }) {
 
   const horizonBlock = (
     <div className="space-y-4">
-      {showFilters && <FilterBar state={state} set={set} wms={wms} gemeenten={gemeenten} meta={m} />}
+      {showFilters && <FilterBar state={state} set={set} wms={wms} gemeenten={gemeenten} meta={m} beschikbarePlaatsingen={beschikbaar[horizon]} />}
       {(!embed || tab === "overzicht") && (
         <OverzichtHistogram
           rows={filterRows(records[horizon].rijen, state)}

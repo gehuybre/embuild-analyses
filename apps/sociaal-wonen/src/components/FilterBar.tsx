@@ -5,7 +5,7 @@ import { Button } from "@embuild/shared/components/ui/button"
 import { Input } from "@embuild/shared/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@embuild/shared/components/ui/select"
 import { CATEGORIE_LABELS, PLAATSINGEN } from "@/lib/types"
-import type { Gemeente, Meta, State, Woonmaatschappij } from "@/lib/types"
+import type { Gemeente, Meta, Plaatsing, State, Woonmaatschappij } from "@/lib/types"
 
 const ALL = "__all__"
 
@@ -15,6 +15,8 @@ interface Props {
   wms: Woonmaatschappij[]
   gemeenten: Gemeente[]
   meta: Meta
+  /** Procedures die in de huidige planning voorkomen; de andere worden uitgeschakeld. */
+  beschikbarePlaatsingen?: Plaatsing[]
 }
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
@@ -26,7 +28,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   )
 }
 
-export function FilterBar({ state, set, wms, gemeenten, meta }: Props) {
+export function FilterBar({ state, set, wms, gemeenten, meta, beschikbarePlaatsingen }: Props) {
   const gemOptions = gemeenten.slice().sort((a, b) => a.naam.localeCompare(b.naam, "nl"))
   const gemName = gemeenten.find((g) => g.nis === state.gemeente)?.naam ?? ""
   const active = state.wm || state.gemeente || state.groep || state.plaatsing || state.huur || state.kostprijs
@@ -76,7 +78,14 @@ export function FilterBar({ state, set, wms, gemeenten, meta }: Props) {
             <SelectTrigger className="w-full text-foreground"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value={ALL}>Alle procedures</SelectItem>
-              {PLAATSINGEN.map((p) => <SelectItem key={p} value={p}>{p}</SelectItem>)}
+              {PLAATSINGEN.map((p) => {
+                const beschikbaar = !beschikbarePlaatsingen || beschikbarePlaatsingen.includes(p)
+                return (
+                  <SelectItem key={p} value={p} disabled={!beschikbaar}>
+                    {beschikbaar ? p : `${p} (enkel in meerjarenplanning)`}
+                  </SelectItem>
+                )
+              })}
             </SelectContent>
           </Select>
         </Field>

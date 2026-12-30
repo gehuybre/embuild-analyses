@@ -25,9 +25,11 @@ export function parseState(search: string, forcedTab?: Tab): State {
 }
 
 /** Verwijst een filter naar iets dat niet bestaat (verouderde link), dan wordt het genegeerd. */
-export function normalizeAgainstData(st: State, wms: Woonmaatschappij[], gemeenten: Gemeente[], meta?: Meta): State {
+export function normalizeAgainstData(st: State, wms: Woonmaatschappij[], gemeenten: Gemeente[], meta?: Meta, plaatsingenPerHorizon?: Record<Horizon, string[]>): State {
+  const plaatsingOk = !st.plaatsing || !plaatsingenPerHorizon || plaatsingenPerHorizon[st.horizon].includes(st.plaatsing)
   return {
     ...st,
+    plaatsing: plaatsingOk ? st.plaatsing : "",
     huur: !meta || (st.huur && meta.count_bands.includes(st.huur)) ? st.huur : "",
     kostprijs: !meta || (st.kostprijs && meta.cost_bands.includes(st.kostprijs)) ? st.kostprijs : "",
     wm: st.wm && wms.some((w) => w.id === st.wm) ? st.wm : "",
