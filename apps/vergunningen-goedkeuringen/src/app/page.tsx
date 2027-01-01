@@ -4,9 +4,9 @@ import { PressReferences } from "@embuild/shared/components/shared/PressReferenc
 
 const metadata = {
   title: "Vergunningen goedkeuringen",
-  date: "2026-12-08",
+  date: "2027-01-01",
   summary: "Analyse van de goedgekeurde bouwvergunningen.",
-  dataAvailabilityLabel: "augustus 2026",
+  dataAvailabilityLabel: "mei 2026",
   tags: ["vergunningen","bouw"],
   source: {
     provider: "Statbel",
